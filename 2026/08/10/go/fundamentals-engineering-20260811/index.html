@@ -45,8 +45,8 @@
 <meta property="article:tag" content="2026">
 <meta property="article:tag" content="Go">
 <meta property="article:tag" content="TDD">
-<meta property="article:tag" content="面试">
 <meta property="article:tag" content="错误处理">
+<meta property="article:tag" content="面试">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://chaggle.github.io/images/go/TDD1.png">
   
@@ -105,7 +105,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -532,7 +532,7 @@
 <p>1、<code>Sentinel Error</code> 预定义的错误，如 <code>io.EOF</code>、<code>syscall.ENOENT</code>。使用预定义的错误相当的不方便，所以尽可能避免使用预定义的错误，如果实在要使用，需要联系资深的程序员，进行 code review。</p>
 <p>2、<code>Error types</code> 使用 <code>error interface</code> 接口的自定义类型，定义后可以包装底层的错误，提供更多的上下文与堆栈的信息，方便程序员进行调试、定位问题。但是使用这种 interface 接口进行实现的 API 需要将 error 变成 public 字段，会导致和调用者产生强耦合，从而导致 API 变得脆弱。所以还是得尽量避免使用 error types。</p>
 <p>3、<code>Opaque errors</code> 最为灵活的错误处理，主要是只返回错误，但是错误内部不透明，一般建议 API 的设计，对外只暴露一个 error 类型的返回值即可！</p>
-<h3 id="go-1-13-版本前的错误处理"><a href="#go-1-13-版本前的错误处理" class="headerlink" title="go 1.13 版本前的错误处理"></a>go 1.13 版本前的错误处理</h3><p>一般的错误处理模式基本上是 <code>if err != nil &#123;&#125;</code> 这种常见的模式。所以此处只写建议的事情：</p>
+<h3 id="go-1-13-版本前的错误处理"><a href="#go-1-13-版本前的错误处理" class="headerlink" title="go 1.13 版本前的错误处理"></a>go 1.13 版本前的错误处理</h3><p>一般的错误处理模式基本上是 <code>if err != nil {}</code> 这种常见的模式。所以此处只写建议的事情：</p>
 <p>1、无第三方库协作的时候，简单使用 <code>errors.New()</code> 或者 <code>errors.Errorf()</code> 两个函数进行方法的处理。</p>
 <p>2、如果需要配合 github 开源第三方包以及公司中台组件内部的包，使用 <code>errors.Wrap()</code> 与 <code>errors.Wrapf()</code> 保存堆栈信息，最终集中化输出所有日志，而不是遇到错误就打印日志。</p>
 <h3 id="go-1-13-版本后的错误处理"><a href="#go-1-13-版本后的错误处理" class="headerlink" title="go 1.13 版本后的错误处理"></a>go 1.13 版本后的错误处理</h3><p>go 在 1.13 版本给 <code>errors</code> 包新增了两个函数方法：errors.Is() 与 errors.As()。并在 <code>fmt</code> 包中也新增了 <code>fmt.Errorf()</code> 函数方法，用于向错误中添加错误信息，占位符为 <code>%w</code>，用于支持以上两个 errors 方法。具体使用案例如下：</p>
@@ -715,7 +715,7 @@
 <h3 id="Go-中-map-查询的时间复杂度为-O-1"><a href="#Go-中-map-查询的时间复杂度为-O-1" class="headerlink" title="Go 中 map 查询的时间复杂度为 O(1)"></a>Go 中 map 查询的时间复杂度为 O(1)</h3><blockquote>
 <p>答：查看了相应的各种博客，了解到：</p>
 <ul>
-<li><p>1、java 中 map 的底层源代码实现为数组 + 链表 + 红黑树，所以在数据量极小的情况下，相应的**查询时间复杂度为 O(1)**，而在数据量较多的情况，map 的查询时间复杂度应该是大于 O(1)，小于 O(N)，接近 O(logN) 的时间复杂度的</p>
+<li><p>1、java 中 map 的底层源代码实现为数组 + 链表 + 红黑树，所以在数据量极小的情况下，相应的<strong>查询时间复杂度为 O(1)</strong>，而在数据量较多的情况，map 的查询时间复杂度应该是大于 O(1)，小于 O(N)，接近 O(logN) 的时间复杂度的</p>
 </li>
 <li><p>2、所以说关于 map 的查询时间复杂度是一个很老的问题了，一般使用情况默认为 O(1) 的时间复杂度。但是这并不意味着就要否认 map 的查询时间复杂度是 O(logN) 的说法</p>
 </li>
@@ -776,11 +776,11 @@
       
         <a href="/tags/2026/" class="print-no-link">#2026</a>
       
+        <a href="/tags/%E9%9D%A2%E8%AF%95/" class="print-no-link">#面试</a>
+      
         <a href="/tags/Go/" class="print-no-link">#Go</a>
       
         <a href="/tags/TDD/" class="print-no-link">#TDD</a>
-      
-        <a href="/tags/%E9%9D%A2%E8%AF%95/" class="print-no-link">#面试</a>
       
         <a href="/tags/%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86/" class="print-no-link">#错误处理</a>
       
@@ -866,8 +866,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/10/go/network-frameworks-20260811/" title="Go 网络编程与框架学习笔记">
-                        <span class="hidden-mobile">Go 网络编程与框架学习笔记</span>
+                      <a href="/2026/08/10/bigdata/datasophon-iteration-vs-transformation-20260811/" title="企业级大数据底座技术架构与未来迭代思路">
+                        <span class="hidden-mobile">企业级大数据底座技术架构与未来迭代思路</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

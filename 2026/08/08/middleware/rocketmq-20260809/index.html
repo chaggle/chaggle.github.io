@@ -92,7 +92,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -548,7 +548,7 @@
 </ul>
 <h3 id="消费重试与死信队列（DLQ）"><a href="#消费重试与死信队列（DLQ）" class="headerlink" title="消费重试与死信队列（DLQ）"></a>消费重试与死信队列（DLQ）</h3><ul>
 <li>消费失败默认<strong>重试 16 次</strong>，间隔按 <code>%RETRY%</code> 队列的延迟等级递增（10s → 5min 逐级增加）。</li>
-<li>重试耗尽后消息转入**死信队列 <code>%DLQ%消费组名</code>**，DLQ 默认只读，需要人工（或运维脚本）消费恢复。</li>
+<li>重试耗尽后消息转入<strong>死信队列 <code>%DLQ%消费组名</code></strong>，DLQ 默认只读，需要人工（或运维脚本）消费恢复。</li>
 </ul>
 <div class="note note-warning">
             <p>DLQ 是”最后一道防线”，必须配置告警与人工处理流程，否则消息静默丢失；恢复时注意按消息头里的原 Topic 信息重新投递并处理幂等。</p> 
@@ -678,8 +678,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/07/30/invest/review-20260730/" title="7.30复盘 - 越涨越安全，越跌越不安全">
-                        <span class="hidden-mobile">7.30复盘 - 越涨越安全，越跌越不安全</span>
+                      <a href="/2026/08/08/middleware/zookeeper-20260809/" title="Zookeeper 底层原理与知识要点">
+                        <span class="hidden-mobile">Zookeeper 底层原理与知识要点</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

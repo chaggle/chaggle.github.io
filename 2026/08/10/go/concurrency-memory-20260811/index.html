@@ -39,9 +39,9 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.122Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="Go">
-<meta property="article:tag" content="GMP">
 <meta property="article:tag" content="GC">
+<meta property="article:tag" content="GMP">
+<meta property="article:tag" content="Go">
 <meta property="article:tag" content="channel">
 <meta property="article:tag" content="mutex">
 <meta property="article:tag" content="sync">
@@ -103,7 +103,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -551,9 +551,9 @@
 <p>sync.Pool 也是不能进行复制使用的！</p>
 </blockquote>
 <h3 id="sync-Pool-的使用方法"><a href="#sync-Pool-的使用方法" class="headerlink" title="sync.Pool 的使用方法"></a>sync.Pool 的使用方法</h3><p>sync.Pool 仅有三种方法：New()、Get()、Put()</p>
-<p>**New()**：sync.Pool 中的 New() 是 func() any 类型，其中 any 在源码中用 interface{} 表示。New 方法的使用场景为：在调用 Pool 的 Get 方法并不能从池子中获取空闲元素后，就会创建新的元素。</p>
-<p>**Get()**：调用此方法会将一个 Pool 中的一个元素取走，返回值可以为 nil 值，所以使用此方法需要对返回值进行判断。</p>
-<p>**Put()**：此方法用于将一个元素返回给 Pool，Pool 会将此元素保存在池中，而且可以复用，但是如果值是 nil，则 Pool 会忽略此值。</p>
+<p><strong>New()</strong>：sync.Pool 中的 New() 是 func() any 类型，其中 any 在源码中用 interface{} 表示。New 方法的使用场景为：在调用 Pool 的 Get 方法并不能从池子中获取空闲元素后，就会创建新的元素。</p>
+<p><strong>Get()</strong>：调用此方法会将一个 Pool 中的一个元素取走，返回值可以为 nil 值，所以使用此方法需要对返回值进行判断。</p>
+<p><strong>Put()</strong>：此方法用于将一个元素返回给 Pool，Pool 会将此元素保存在池中，而且可以复用，但是如果值是 nil，则 Pool 会忽略此值。</p>
 <h3 id="sync-Pool-的应用场景"><a href="#sync-Pool-的应用场景" class="headerlink" title="sync.Pool 的应用场景"></a>sync.Pool 的应用场景</h3><p>一般来说，很经典的场景即是 buffer 池，如 hugo 中的 bufpool，即可看到以下一段代码：</p>
 <figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs go"><span class="hljs-keyword">var</span> buffers = sync.Pool&#123;<br>    New: <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> *bytes.Buffer &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-built_in">new</span>(bytes.Buffer)<br>    &#125;,<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">GetBuffer</span><span class="hljs-params">()</span></span> *bytes.Buffer &#123;<br>    <span class="hljs-keyword">return</span> buffers.Get().(*bytes.Buffer)<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">PutBuffer</span><span class="hljs-params">(buf *bytes.Buffer)</span></span> &#123;<br>    buf.Reset()<br>    buffers.Put(buf)<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -692,9 +692,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/13/AI/agent-infra-job-analysis/" title="DeepSeek「Agent Infra 研发工程师」岗位分析与自我匹配评估">
+                      <a href="/2026/08/10/cpp/stl-containers-20260811/" title="C++ STL 容器学习笔记">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">DeepSeek「Agent Infra 研发工程师」岗位分析与自我匹配评估</span>
+                        <span class="hidden-mobile">C++ STL 容器学习笔记</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

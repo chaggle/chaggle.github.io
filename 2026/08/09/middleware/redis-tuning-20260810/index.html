@@ -34,8 +34,8 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.126Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="调优">
 <meta property="article:tag" content="redis">
+<meta property="article:tag" content="调优">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -93,7 +93,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -590,7 +590,7 @@
           </div>
 
 <h2 id="调优常见问题"><a href="#调优常见问题" class="headerlink" title="调优常见问题"></a>调优常见问题</h2><ul>
-<li>**<code>OOM command not allowed when used memory &gt; &#39;maxmemory&#39;</code>**：达到 maxmemory 且淘汰策略不匹配（如 noeviction）；按业务调策略或扩内存</li>
+<li><strong><code>OOM command not allowed when used memory &gt; &#39;maxmemory&#39;</code></strong>：达到 maxmemory 且淘汰策略不匹配（如 noeviction）；按业务调策略或扩内存</li>
 <li><strong>单线程阻塞、延迟毛刺</strong>：大 Key 删除&#x2F;迁移、<code>KEYS</code>、AOF 重写、RDB fork；用 <code>LATENCY</code> 监控定位，逐个治理</li>
 <li><strong>主从复制卡住</strong>：全量复制时 <code>repl-backlog-size</code> 太小导致断线重连触发反复全量；调大 backlog（如 128M）</li>
 <li><strong>内存碎片率高</strong>：<code>MEMORY FRAGMENTATION</code> 高于 1.5，开启 <code>activedefrag yes</code>（7.x 默认）或定期重启实例</li>
@@ -715,9 +715,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/09/middleware/mysql-tuning-20260810/" title="MySQL 生产调优实践">
+                      <a href="/2026/08/09/middleware/nacos-tuning-20260810/" title="Nacos 生产调优实践">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">MySQL 生产调优实践</span>
+                        <span class="hidden-mobile">Nacos 生产调优实践</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

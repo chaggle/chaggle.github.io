@@ -34,8 +34,8 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.118Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="部署">
 <meta property="article:tag" content="bigdata">
+<meta property="article:tag" content="部署">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -93,7 +93,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -350,7 +350,7 @@
         
         
         
-          253 分钟
+          252 分钟
         
       </span>
     
@@ -588,7 +588,7 @@
 
 <h3 id="常见问题-2"><a href="#常见问题-2" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
 <li><strong><code>Could not resolve org.apache.hadoop:hadoop-client</code> &#x2F; guava 冲突</strong>：Hive 与 Hadoop 的 guava jar 版本不一致，删除 Hive lib 下的低版本 guava，替换为 Hadoop lib 下的版本</li>
-<li>**初始化报 <code>Access denied for user</code>**：MySQL 账号权限未授权 <code>hive.*</code>，或连接串中的 <code>useSSL=false</code> 未生效</li>
+<li><strong>初始化报 <code>Access denied for user</code></strong>：MySQL 账号权限未授权 <code>hive.*</code>，或连接串中的 <code>useSSL=false</code> 未生效</li>
 <li><strong>HiveServer2 启动后连不上</strong>：检查 10000 端口是否监听（<code>ss -lntp | grep 10000</code>）、<code>hive.server2.thrift.bind.host</code> 是否被正确解析</li>
 <li><strong>insert 很慢</strong>：MR 引擎作业冷启动开销大，可用 <code>set hive.execution.engine=tez;</code> 切换（需安装 Tez）；表数据量大时优先考虑分区表</li>
 <li><strong><code>warehouse</code> 目录权限不足</strong>：<code>hdfs dfs -chmod -R 755 /user/hive/warehouse</code> 或直接 <code>hdfs dfs -chown -R hive:hive /user/hive</code></li>
@@ -654,7 +654,7 @@
           </div>
 
 <h3 id="常见问题-3"><a href="#常见问题-3" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**<code>ClassNotFoundException: org.apache.hadoop.fs.FileSystem</code>**：Hadoop 依赖未加入 classpath，确认 <code>HADOOP_CONF_DIR</code> 已导出，或提交时加 <code>--jars</code> 补齐</li>
+<li><strong><code>ClassNotFoundException: org.apache.hadoop.fs.FileSystem</code></strong>：Hadoop 依赖未加入 classpath，确认 <code>HADOOP_CONF_DIR</code> 已导出，或提交时加 <code>--jars</code> 补齐</li>
 <li><strong>作业一直 PENDING</strong>：资源不足（Executors 需求超过集群资源）或 YARN 队列容量不足；调小 <code>spark.executor.memory/cores</code>，或检查 <code>yarn.scheduler.capacity</code> 队列配置</li>
 <li><strong>Driver OOM</strong>：client 模式下 <code>collect()</code> 大结果集；改用 <code>saveAsTextFile</code> 写 HDFS，或加大 driver 内存</li>
 <li><strong>Executor 丢失（Lost executor）</strong>：节点内存被打满被系统 OOM Kill，对照 <code>yarn.nodemanager.resource.memory-mb</code> 与 Executor 配置排查</li>
@@ -720,7 +720,7 @@
 
 <h3 id="常见问题-4"><a href="#常见问题-4" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
 <li><strong>TaskManager 启动失败&#x2F;OOM</strong>：<code>taskmanager.memory.process.size</code> 与机器内存不匹配，或与 <code>yarn.nodemanager.resource.memory-mb</code> 冲突；JVM 堆内堆外内存（managed memory）分配不合理也会导致启动即死</li>
-<li>**<code>Could not resolve KeeperErrorCode</code>**：使用 Kafka connector 时配置错误导致连不上 Kafka；检查 <code>bootstrap.servers</code> 与 topic 权限</li>
+<li><strong><code>Could not resolve KeeperErrorCode</code></strong>：使用 Kafka connector 时配置错误导致连不上 Kafka；检查 <code>bootstrap.servers</code> 与 topic 权限</li>
 <li><strong>反压（Backpressure）高</strong>：下游处理不过来，通过 Web UI 的 BackPressure 标签页定位慢算子，调大并行度或优化算子逻辑</li>
 <li><strong>检查点（Checkpoint）失败</strong>：state.backend（RocksDB）存储路径磁盘不足，或 HDFS 目录权限问题；<code>flink run</code> 加 <code>-Dstate.checkpoints.dir=hdfs://node1:8020/flink-cp</code> 指定</li>
 <li><strong>on YARN 提交报 <code>NoSuchMethodError</code> 等版本冲突</strong>：<code>HADOOP_CLASSPATH</code> 未配置或混入了错误版本的 hadoop 依赖</li>
@@ -760,9 +760,9 @@
 
 <p><code>conf/zoo.cfg</code> 追加 <code>4lw.commands.whitelist=*</code> 可开启四字命令（生产建议按需白名单）。</p>
 <h3 id="常见问题-5"><a href="#常见问题-5" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**启动报 <code>Address already in use</code>**：端口被占用，<code>ss -lntp | grep 2181</code> 排查</li>
+<li><strong>启动报 <code>Address already in use</code></strong>：端口被占用，<code>ss -lntp | grep 2181</code> 排查</li>
 <li><strong>集群全部变成 standalone &#x2F; 一直 leader 选举中</strong>：节点间 2888&#x2F;3888 不通（防火墙）或 myid 冲突</li>
-<li>**<code>Session expired</code>**：客户端与服务器之间心跳超时，tickTime 与 sessionTimeout 配置过小，或网络抖动</li>
+<li><strong><code>Session expired</code></strong>：客户端与服务器之间心跳超时，tickTime 与 sessionTimeout 配置过小，或网络抖动</li>
 <li><strong>磁盘打满</strong>：<code>dataDir</code> 下快照不断增长，Zookeeper 3.6+ 默认自动清理（<code>autopurge.snapRetainCount</code>、<code>autopurge.purgeInterval</code>），老版本需手动清</li>
 <li><strong>CPU 飙高</strong>：连接数过多或 watcher 数量过大，用 4lw 命令 <code>mntr</code>、<code>wchs</code> 排查</li>
 </ul>
@@ -805,11 +805,11 @@
 
 <p><code>server.properties</code> 中相应配置改为 <code>process.roles=broker,controller</code>、<code>controller.quorum.voters=1@node1:9093,2@node2:9093,3@node3:9093</code>。</p>
 <h3 id="常见问题-6"><a href="#常见问题-6" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**客户端报 <code>Failed to construct kafka consumer / Connection refused</code>**：<code>listeners</code>&#x2F;<code>advertised.listeners</code> 未配或配错；防火墙 9092 未放行</li>
-<li>**<code>LEADER_NOT_AVAILABLE</code>**：topic 刚创建 leader 选举未完成，稍等重试；持续出现则检查 broker 是否全部加入集群</li>
+<li><strong>客户端报 <code>Failed to construct kafka consumer / Connection refused</code></strong>：<code>listeners</code>&#x2F;<code>advertised.listeners</code> 未配或配错；防火墙 9092 未放行</li>
+<li><strong><code>LEADER_NOT_AVAILABLE</code></strong>：topic 刚创建 leader 选举未完成，稍等重试；持续出现则检查 broker 是否全部加入集群</li>
 <li><strong>磁盘 IO 高&#x2F;吞吐上不去</strong>：<code>log.dirs</code> 只配了一块盘；副本因子高、acks 配置过严（<code>acks=all</code> + <code>min.insync.replicas</code> 不匹配）</li>
 <li><strong>消费组 lag 持续增长</strong>：消费者处理速度跟不上生产速度，或分区数少于消费者并行度</li>
-<li>**<code>Replication factor: 2 larger than available brokers: 1</code>**：副本数超过存活 broker 数，单机演示时把副本因子改成 1</li>
+<li><strong><code>Replication factor: 2 larger than available brokers: 1</code></strong>：副本数超过存活 broker 数，单机演示时把副本因子改成 1</li>
 </ul>
 <h3 id="部署建议-4"><a href="#部署建议-4" class="headerlink" title="部署建议"></a>部署建议</h3><ul>
 <li>生产 3+ broker，<code>default.replication.factor</code> 与 <code>min.insync.replicas</code>（建议 2）配合使用，保证消息不丢</li>
@@ -850,11 +850,11 @@
 <h3 id="验证-3"><a href="#验证-3" class="headerlink" title="验证"></a>验证</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash">mysql -uroot -p<br>SELECT VERSION();          <span class="hljs-comment"># 版本</span><br>SHOW VARIABLES LIKE <span class="hljs-string">&#x27;%datadir%&#x27;</span>;   <span class="hljs-comment"># 数据目录</span><br><span class="hljs-comment"># 建库建表压力测试</span><br>CREATE DATABASE testdb DEFAULT CHARACTER SET utf8mb4;<br>USE testdb; CREATE TABLE t(<span class="hljs-built_in">id</span> INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(50));<br>INSERT INTO t(name) VALUES (<span class="hljs-string">&#x27;mysql&#x27;</span>);<br>SELECT * FROM t;<br></code></pre></td></tr></table></figure>
 
 <h3 id="常见问题-7"><a href="#常见问题-7" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**启动报 <code>libaio.so.1: cannot open shared object file</code>**：未装 libaio 依赖</li>
-<li>**<code>Can&#39;t connect to local MySQL server through socket</code>**：mysqld 没起来，先看 <code>/data/mysql/error.log</code>；socket 路径不一致也常见</li>
+<li><strong>启动报 <code>libaio.so.1: cannot open shared object file</code></strong>：未装 libaio 依赖</li>
+<li><strong><code>Can&#39;t connect to local MySQL server through socket</code></strong>：mysqld 没起来，先看 <code>/data/mysql/error.log</code>；socket 路径不一致也常见</li>
 <li><strong>忘记 root 密码</strong>：<code>--skip-grant-tables</code> 跳过权限表启动，重置后再正常重启</li>
 <li><strong><code>Authentication plugin &#39;caching_sha2_password&#39;</code> 连接失败</strong>：8.0 默认认证插件，老客户端（5.7 及以下 JDBC 驱动）不支持；给账号指定 <code>IDENTIFIED WITH mysql_native_password BY &#39;...&#39;</code>，或升级驱动</li>
-<li>**<code>Too many connections</code>**：<code>max_connections</code> 不够，同时排查是否有连接泄漏</li>
+<li><strong><code>Too many connections</code></strong>：<code>max_connections</code> 不够，同时排查是否有连接泄漏</li>
 </ul>
 <h3 id="部署建议-5"><a href="#部署建议-5" class="headerlink" title="部署建议"></a>部署建议</h3><ul>
 <li>生产：主从复制（binlog 开启 <code>log-bin</code> + <code>server-id</code>）+ 定时物理备份，从库可读扩展</li>
@@ -885,9 +885,9 @@
 
 <p>验证：主节点 <code>info replication</code> 应显示从节点在线；从节点 <code>role:slave</code>。</p>
 <h3 id="常见问题-8"><a href="#常见问题-8" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**<code>(error) NOAUTH Authentication required</code>**：未带密码认证，<code>redis-cli -a &lt;密码&gt;</code> 或连接后 <code>AUTH &lt;密码&gt;</code></li>
-<li>**<code>Could not connect to Redis at 127.0.0.1:6379</code>**：服务没起来（看 <code>/data/redis/redis.log</code>）或 bind 地址不对</li>
-<li>**<code>MISCONF Redis is configured to save RDB snapshots but is currently not able to persist</code>**：磁盘权限或空间不足，RDB 保存失败；修复 <code>dir</code> 目录权限，必要时 <code>CONFIG SET stop-writes-on-bgsave-error no</code> 临时顶住</li>
+<li><strong><code>(error) NOAUTH Authentication required</code></strong>：未带密码认证，<code>redis-cli -a &lt;密码&gt;</code> 或连接后 <code>AUTH &lt;密码&gt;</code></li>
+<li><strong><code>Could not connect to Redis at 127.0.0.1:6379</code></strong>：服务没起来（看 <code>/data/redis/redis.log</code>）或 bind 地址不对</li>
+<li><strong><code>MISCONF Redis is configured to save RDB snapshots but is currently not able to persist</code></strong>：磁盘权限或空间不足，RDB 保存失败；修复 <code>dir</code> 目录权限，必要时 <code>CONFIG SET stop-writes-on-bgsave-error no</code> 临时顶住</li>
 <li><strong>内存打满 OOM</strong>：<code>maxmemory</code> 未设置导致 Redis 吃满内存被内核 OOM Kill；设置 maxmemory + 淘汰策略</li>
 <li><strong>主从延迟大</strong>：网络延迟、从节点磁盘慢或 AOF 同步策略（<code>appendfsync</code>）过严；<code>info replication</code> 的 <code>master_repl_offset</code> 对比</li>
 </ul>
@@ -1018,7 +1018,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 从节点只需 broker.conf 中 brokerId=1 并指向同一集群</span><br><span class="hljs-built_in">nohup</span> sh bin/mqbroker -n &lt;namesrv&gt;:9876 -c conf/broker-s.conf &gt; broker-s.log 2&gt;&amp;1 &amp;<br></code></pre></td></tr></table></figure>
 
 <h3 id="常见问题-10"><a href="#常见问题-10" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
-<li>**<code>connect to 127.0.0.1:9876 failed</code>**：NameServer 没启动或 <code>namesrvAddr</code> 写错</li>
+<li><strong><code>connect to 127.0.0.1:9876 failed</code></strong>：NameServer 没启动或 <code>namesrvAddr</code> 写错</li>
 <li><strong>启动报内存不足（<code>Could not reserve enough space</code>）</strong>：默认 JVM 参数 Xmx 太大，改 <code>runserver.sh</code>&#x2F;<code>runbroker.sh</code></li>
 <li><strong>客户端连不上 Broker（<code>sendDefaultImpl call timeout</code>）</strong>：<code>brokerIP1</code> 未配置导致注册地址不可达；防火墙 10911&#x2F;10909 未放行</li>
 <li><strong>消费积压持续增加</strong>：消费端处理慢或消费失败重试死循环，查看消费组 <code>mqadmin consumerProgress -n &lt;ns&gt; -g &lt;group&gt;</code></li>
@@ -1141,9 +1141,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/09/linux/k8s-tuning-20260810/" title="Kubernetes 部署参数优化">
+                      <a href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" title="DataSophon 部署大数据组件：参数说明与优化实践">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Kubernetes 部署参数优化</span>
+                        <span class="hidden-mobile">DataSophon 部署大数据组件：参数说明与优化实践</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

@@ -34,8 +34,8 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.121Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="部署">
 <meta property="article:tag" content="tez">
+<meta property="article:tag" content="部署">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -93,7 +93,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -502,12 +502,12 @@
 <li><strong>RPC 与元数据</strong>：<code>tez.am.am-rm.heartbeat.interval-ms</code>（默认 1s）在百节点集群可放宽到 5s，减少心跳流量</li>
 </ul>
 <h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><ul>
-<li>**<code>ClassNotFoundException: org.apache.tez.dag...</code>**：<code>tez.lib.uris</code> 指向的 HDFS 路径不存在或权限不足，或节点没配 <code>HADOOP_CLASSPATH</code></li>
+<li><strong><code>ClassNotFoundException: org.apache.tez.dag...</code></strong>：<code>tez.lib.uris</code> 指向的 HDFS 路径不存在或权限不足，或节点没配 <code>HADOOP_CLASSPATH</code></li>
 <li><strong>作业卡在 INITIALIZING</strong>：AM 无法获取容器——<code>tez.am.resource.memory.mb</code> 超 YARN 上限，或 Session 被回收后客户端仍在等旧会话</li>
 <li><strong>Container OOM</strong>：<code>tez.container.size</code> 与 <code>hive.tez.container.size</code> 不一致（Hive 侧默认 512M 覆盖）、或排序数据量超过容器</li>
 <li><strong>Session 僵死</strong>：<code>tez.session.client.timeout</code> 太小导致频繁建 Session，作业排队；调大或确认 AM 被 YARN 回收后客户端重连逻辑</li>
 <li><strong>本地模式误开</strong>：<code>tez.local.mode</code> 开了但本地磁盘不足，任务失败；确认本地目录空间</li>
-<li><strong>与 Spark 引擎切换后参数残留</strong>：<code>hive.execution.engine</code> 切换时，两边引擎参数（tez.*&#x2F;spark.*）互相残留影响，切换后验证首条 SQL</li>
+<li><strong>与 Spark 引擎切换后参数残留</strong>：<code>hive.execution.engine</code> 切换时，两边引擎参数（tez.<em>&#x2F;spark.</em>）互相残留影响，切换后验证首条 SQL</li>
 </ul>
 <h2 id="部署检查清单"><a href="#部署检查清单" class="headerlink" title="部署检查清单"></a>部署检查清单</h2><ol>
 <li>tez.tar.gz 在 HDFS 且 <code>tez.lib.uris</code> 正确</li>
@@ -626,9 +626,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/spark-tuning-20260810/" title="Spark 生产调优实践">
+                      <a href="/2026/08/09/bigdata/yarn-tuning-20260810/" title="YARN 生产调优实践">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Spark 生产调优实践</span>
+                        <span class="hidden-mobile">YARN 生产调优实践</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -636,8 +636,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/yarn-tuning-20260810/" title="YARN 生产调优实践">
-                        <span class="hidden-mobile">YARN 生产调优实践</span>
+                      <a href="/2026/08/09/linux/k8s-principle-20260810/" title="Kubernetes 底层原理">
+                        <span class="hidden-mobile">Kubernetes 底层原理</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

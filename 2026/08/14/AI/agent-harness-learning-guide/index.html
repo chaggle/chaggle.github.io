@@ -33,13 +33,13 @@
 <meta property="article:published_time" content="2026-08-13T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-09-08T04:02:18.109Z">
 <meta property="article:author" content="chaggle">
-<meta property="article:tag" content="AI">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="DeepSeek">
+<meta property="article:tag" content="AI">
 <meta property="article:tag" content="Agent">
-<meta property="article:tag" content="求职">
+<meta property="article:tag" content="DeepSeek">
 <meta property="article:tag" content="Harness">
 <meta property="article:tag" content="多智能体">
+<meta property="article:tag" content="求职">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -97,7 +97,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -449,7 +449,7 @@
 <li>评测（eval）决定了团队能不能<strong>量化</strong>“Agent 是否真的变强了”，这是模型与 Harness 共同进化的前提。</li>
 <li>上下文管理与记忆机制，直接决定 Agent 在真实工作流里的”续航能力”和”智商天花板”。</li>
 </ul>
-<p>一句话总结：**Harness 工程师是”模型之上的系统工程师”**，既要有算法品味（理解模型行为），又要有工程硬功（状态管理、并发、沙箱、可观测性）。</p>
+<p>一句话总结：<strong>Harness 工程师是”模型之上的系统工程师”</strong>，既要有算法品味（理解模型行为），又要有工程硬功（状态管理、并发、沙箱、可观测性）。</p>
 <hr>
 <h1 id="2-核心技能树"><a href="#2-核心技能树" class="headerlink" title="2. 核心技能树"></a>2. 核心技能树</h1><p>对照 JD 的关键词，可以把 Harness 岗的技能树拆成七层，从下到上：</p>
 <table>
@@ -577,7 +577,7 @@
 <p><strong>几点选课建议（避免踩坑）</strong>：</p>
 <ol>
 <li><strong>先刷吴恩达《Agentic AI》</strong>：它把”反思、工具使用、规划、多智能体”四个设计模式和 <strong>evals（评估）</strong> 讲得最清楚，而 evals 恰恰是 Harness 岗最核心、也是绝大多数教程最缺的一块。</li>
-<li>**李宏毅负责”建立直觉”**，微软《AI Agents for Beginners》负责”系统覆盖”——两个二选一即可，都看完反而拖节奏。</li>
+<li><strong>李宏毅负责”建立直觉”</strong>，微软《AI Agents for Beginners》负责”系统覆盖”——两个二选一即可，都看完反而拖节奏。</li>
 <li><strong>框架类视频（LangChain&#x2F;LangGraph）不要只看不写</strong>。B 站教程普遍”演示多、原理解释少”，看完一定要配合第 5 节的动手项目。</li>
 <li><strong>警惕”全 X 百集、七天成大神”类搬运合集</strong>：这类视频多为营销搬运，结构松散、无版权标注。优先选 UP 主本人或官方频道（DeepLearning.AI、Hugging Face、Datawhale 等）的内容。</li>
 </ol>
@@ -645,7 +645,7 @@
 <li><strong>LangGraph 是生产默认</strong>：durable execution（crash 后从 checkpoint 恢复）、human-in-the-loop、时间旅行调试。代价是学习曲线陡、对简单 agent 显得重。</li>
 <li><strong>AutoGen 的 GroupChat 成本失控</strong>：同一任务可能多出 5~6 倍 token 调用，因为每轮都拉全量 transcript 进上下文——这是”编排方式决定成本”的典型例证。</li>
 <li><strong>smolagents 的”code-first”是趋势</strong>：让 LLM 直接写代码而非走严格的 function-calling 格式，动作空间更灵活、可审计性更好，值得精读其 ~1000 行核心源码。</li>
-<li>**OpenAI Agents SDK 的 handoff 是”委派即原语”**：triage agent 判断意图后交接给专家 agent，状态通过对话历史流动，心智模型干净但状态默认短暂。</li>
+<li><strong>OpenAI Agents SDK 的 handoff 是”委派即原语”</strong>：triage agent 判断意图后交接给专家 agent，状态通过对话历史流动，心智模型干净但状态默认短暂。</li>
 </ul>
 <p><strong>读源码建议</strong>：不要五个都读。<strong>精读 smolagents（最小可读）→ 精读 LangGraph（生产代表）</strong>，其余读文档 + 跑 demo 即可。</p>
 <h2 id="4-3-手搓-教学项目：练-“harness-工程感”"><a href="#4-3-手搓-教学项目：练-“harness-工程感”" class="headerlink" title="4.3 手搓&#x2F;教学项目：练 “harness 工程感”"></a>4.3 手搓&#x2F;教学项目：练 “harness 工程感”</h2><ul>
@@ -738,7 +738,7 @@
 <li><strong>三个必答理论题</strong>：① 什么是 Harness，Model + Harness &#x3D; Agent 怎么理解；② Prompt &#x2F; Context &#x2F; Harness Engineering 三者的边界；③ 评测的 outcome vs trajectory 打分差异。</li>
 <li><strong>一个必带的项目</strong>：一个<strong>带评测、带 trace、开源</strong>的 Agent 项目（阶段 5 的产出），重点讲”我怎么评测它、怎么改进它”。</li>
 <li><strong>三个可现场手撕的小题</strong>：手写 ReAct Loop、设计一个 MCP 工具 schema、画一个 supervisor 多智能体的状态图。</li>
-<li>**一页”产品观察”**：你深度使用过的 2~3 个 Agent 产品，各自的优点、失败模式、你作为 Harness 工程师会怎么改。</li>
+<li><strong>一页”产品观察”</strong>：你深度使用过的 2~3 个 Agent 产品，各自的优点、失败模式、你作为 Harness 工程师会怎么改。</li>
 </ol>
 <h2 id="6-3-简历项目建议（按含金量排序）"><a href="#6-3-简历项目建议（按含金量排序）" class="headerlink" title="6.3 简历项目建议（按含金量排序）"></a>6.3 简历项目建议（按含金量排序）</h2><ol>
 <li>一个<strong>自建 eval harness + benchmark + error analysis 报告</strong>（最稀缺、最对味）。</li>

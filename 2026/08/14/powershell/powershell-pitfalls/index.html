@@ -33,9 +33,9 @@
 <meta property="article:published_time" content="2026-08-14T15:00:00.000Z">
 <meta property="article:modified_time" content="2026-09-08T04:02:18.127Z">
 <meta property="article:author" content="chaggle">
+<meta property="article:tag" content="DISM">
 <meta property="article:tag" content="PowerShell">
 <meta property="article:tag" content="Windows">
-<meta property="article:tag" content="DISM">
 <meta property="article:tag" content="脚本">
 <meta property="article:tag" content="踩坑">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,7 +95,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -341,7 +341,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          6.1k 字
+          6k 字
         
       </span>
     
@@ -430,7 +430,7 @@
 
 <h2 id="1-3、PowerShell-5-1-没有-链式运算符（R11）"><a href="#1-3、PowerShell-5-1-没有-链式运算符（R11）" class="headerlink" title="1-3、PowerShell 5.1 没有 &amp;&amp; &#x2F; || 链式运算符（R11）"></a>1-3、PowerShell 5.1 没有 <code>&amp;&amp;</code> &#x2F; <code>||</code> 链式运算符（R11）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell">git commit &amp;&amp; git push   <span class="hljs-comment"># PS 5.1 直接解析报错；这是 PS 7+ 才有的语法</span><br>git commit; git push     <span class="hljs-comment"># 用分号链式执行</span><br></code></pre></td></tr></table></figure>
 
-<p><code>&amp;&amp;</code>&#x2F;<code>||</code> 是 PowerShell 7 才引入的；5.1 里链式执行用分号，或按退出码判断：<code>if ($LASTEXITCODE -eq 0) &#123; git push &#125;</code>。注意 <code>cmd /c &quot;a &amp;&amp; b&quot;</code> 这类 cmd&#x2F;bash 内部字符串不受影响。</p>
+<p><code>&amp;&amp;</code>&#x2F;<code>||</code> 是 PowerShell 7 才引入的；5.1 里链式执行用分号，或按退出码判断：<code>if ($LASTEXITCODE -eq 0) { git push }</code>。注意 <code>cmd /c &quot;a &amp;&amp; b&quot;</code> 这类 cmd&#x2F;bash 内部字符串不受影响。</p>
 <h2 id="1-4、if-while-条件里用-当比较（R14）"><a href="#1-4、if-while-条件里用-当比较（R14）" class="headerlink" title="1-4、if&#x2F;while 条件里用 = 当比较（R14）"></a>1-4、if&#x2F;while 条件里用 <code>=</code> 当比较（R14）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-keyword">if</span> (<span class="hljs-variable">$x</span> = <span class="hljs-number">5</span>) &#123; ... &#125;   <span class="hljs-comment"># 赋值！条件恒真，静默逻辑 bug</span><br><span class="hljs-keyword">if</span> (<span class="hljs-variable">$x</span> <span class="hljs-operator">-eq</span> <span class="hljs-number">5</span>) &#123; ... &#125; <span class="hljs-comment"># 正确：PowerShell 比较运算符是 -eq</span><br></code></pre></td></tr></table></figure>
 
 <p>AI 常把 C&#x2F;JS 习惯的 <code>==</code> 简化成 <code>=</code> 写进条件；PowerShell 里 <code>=</code> 是赋值，条件恒真且修起来很难找。</p>
@@ -438,7 +438,7 @@
 <h2 id="第二部分-·-字符串、转义与输出（文本层）"><a href="#第二部分-·-字符串、转义与输出（文本层）" class="headerlink" title="第二部分 · 字符串、转义与输出（文本层）"></a>第二部分 · 字符串、转义与输出（文本层）</h2><h2 id="2-1、双引号里的-WINDOWS-被当成变量展开（R4）"><a href="#2-1、双引号里的-WINDOWS-被当成变量展开（R4）" class="headerlink" title="2-1、双引号里的 $WINDOWS 被当成变量展开（R4）"></a>2-1、双引号里的 <code>$WINDOWS</code> 被当成变量展开（R4）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">Get-Content</span> <span class="hljs-string">&quot;C:\<span class="hljs-variable">$WINDOWS</span>.~BT\Sources\Panther\setupact.log&quot;</span>  <span class="hljs-comment"># 路径变成 C:\.~BT\...，$WINDOWS 是未定义变量！</span><br><span class="hljs-built_in">Get-Content</span> <span class="hljs-string">&#x27;C:\$WINDOWS.~BT\Sources\Panther\setupact.log&#x27;</span>  <span class="hljs-comment"># 单引号才对</span><br></code></pre></td></tr></table></figure>
 
 <p>这个坑导致排查时一度以为日志文件”神秘消失”，浪费了不少时间。</p>
-<h2 id="2-2、用-JS-模板字符串生成-PowerShell-脚本时的转义地狱（写作侧规则）"><a href="#2-2、用-JS-模板字符串生成-PowerShell-脚本时的转义地狱（写作侧规则）" class="headerlink" title="2-2、用 JS 模板字符串生成 PowerShell 脚本时的转义地狱（写作侧规则）"></a>2-2、用 JS 模板字符串生成 PowerShell 脚本时的转义地狱（写作侧规则）</h2><p>在 JS 里写模板字符串生成 .ps1 时，<code>$($var)</code>、<code>$&#123;attempt&#125;</code> 都会被 JS 抢先插值。规则：**所有想保留到 PS 里的 <code>$</code> 都要写成 <code>\$</code>**，否则报 <code>attempt is not defined</code> 这类 JS 错误。</p>
+<h2 id="2-2、用-JS-模板字符串生成-PowerShell-脚本时的转义地狱（写作侧规则）"><a href="#2-2、用-JS-模板字符串生成-PowerShell-脚本时的转义地狱（写作侧规则）" class="headerlink" title="2-2、用 JS 模板字符串生成 PowerShell 脚本时的转义地狱（写作侧规则）"></a>2-2、用 JS 模板字符串生成 PowerShell 脚本时的转义地狱（写作侧规则）</h2><p>在 JS 里写模板字符串生成 .ps1 时，<code>$($var)</code>、<code>${attempt}</code> 都会被 JS 抢先插值。规则：<strong>所有想保留到 PS 里的 <code>$</code> 都要写成 <code>\$</code></strong>，否则报 <code>attempt is not defined</code> 这类 JS 错误。</p>
 <h2 id="2-3、中文控制台-GBK-乱码（R1）"><a href="#2-3、中文控制台-GBK-乱码（R1）" class="headerlink" title="2-3、中文控制台 GBK 乱码（R1）"></a>2-3、中文控制台 GBK 乱码（R1）</h2><p>wsl&#x2F;dism 输出的中文全是乱码（形如 <code>g?R?l g?S?e?T?^/T?R?</code>）。原因是控制台代码页是 GBK 而程序输出 UTF-8。每次开头加：</p>
 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">chcp <span class="hljs-number">65001</span> | <span class="hljs-built_in">Out-Null</span><br></code></pre></td></tr></table></figure>
 
@@ -454,7 +454,7 @@
 </ul>
 <h2 id="3-2、Windows-上-npm-被-ExecutionPolicy-拦截（R10）"><a href="#3-2、Windows-上-npm-被-ExecutionPolicy-拦截（R10）" class="headerlink" title="3-2、Windows 上 npm 被 ExecutionPolicy 拦截（R10）"></a>3-2、Windows 上 <code>npm</code> 被 ExecutionPolicy 拦截（R10）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">npm run build   <span class="hljs-comment"># 报错: File C:\nvm4w\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system</span><br></code></pre></td></tr></table></figure>
 
-<p>Windows 装 Node 后 PATH 里同时存在 <code>npm.ps1</code> 与 <code>npm.cmd</code>，PowerShell 优先解析到 <code>.ps1</code>，而默认执行策略禁止运行脚本。解法：**显式调用 <code>npm.cmd</code>**（<code>npx.cmd</code>、<code>pnpm.cmd</code> 同理）：</p>
+<p>Windows 装 Node 后 PATH 里同时存在 <code>npm.ps1</code> 与 <code>npm.cmd</code>，PowerShell 优先解析到 <code>.ps1</code>，而默认执行策略禁止运行脚本。解法：<strong>显式调用 <code>npm.cmd</code></strong>（<code>npx.cmd</code>、<code>pnpm.cmd</code> 同理）：</p>
 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell">npm.cmd run build<br></code></pre></td></tr></table></figure>
 
 <h2 id="3-3、cmd-风格命令与-VAR-环境变量混入（R16）"><a href="#3-3、cmd-风格命令与-VAR-环境变量混入（R16）" class="headerlink" title="3-3、cmd 风格命令与 %VAR% 环境变量混入（R16）"></a>3-3、cmd 风格命令与 <code>%VAR%</code> 环境变量混入（R16）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">del</span> /f /q file.txt   <span class="hljs-comment"># cmd 风格：/f /q 会被当成参数，语义与 Remove-Item 不同</span><br>%PATH%               <span class="hljs-comment"># 在 PowerShell 里不会展开！要用 $env:PATH</span><br></code></pre></td></tr></table></figure>
@@ -467,7 +467,7 @@
 </ul>
 <h2 id="第四部分-·-Windows-组件与-DISM（系统层）"><a href="#第四部分-·-Windows-组件与-DISM（系统层）" class="headerlink" title="第四部分 · Windows 组件与 DISM（系统层）"></a>第四部分 · Windows 组件与 DISM（系统层）</h2><h2 id="4-1、Get-WindowsOptionalFeature-的-FeatureName-不支持数组（R6）"><a href="#4-1、Get-WindowsOptionalFeature-的-FeatureName-不支持数组（R6）" class="headerlink" title="4-1、Get-WindowsOptionalFeature 的 FeatureName 不支持数组（R6）"></a>4-1、Get-WindowsOptionalFeature 的 FeatureName 不支持数组（R6）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">Get-WindowsOptionalFeature</span> <span class="hljs-literal">-Online</span> <span class="hljs-literal">-FeatureName</span> A, B   <span class="hljs-comment"># 报错 Cannot convert &#x27;System.Object[]&#x27;</span><br><span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$n</span> <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;A&quot;</span>,<span class="hljs-string">&quot;B&quot;</span>) &#123; <span class="hljs-built_in">Get-WindowsOptionalFeature</span> <span class="hljs-literal">-Online</span> <span class="hljs-literal">-FeatureName</span> <span class="hljs-variable">$n</span> &#125;<br></code></pre></td></tr></table></figure>
 
-<h2 id="4-2、DISM-动词：-Dismount-Image-不存在（R7）"><a href="#4-2、DISM-动词：-Dismount-Image-不存在（R7）" class="headerlink" title="4-2、DISM 动词：&#x2F;Dismount-Image 不存在（R7）"></a>4-2、DISM 动词：&#x2F;Dismount-Image 不存在（R7）</h2><p>正确动词是 **<code>/Unmount-Image</code>**（<code>/Dismount-Image</code> 报 <code>错误: 87</code>），导致 wim 一直挂着占空间。</p>
+<h2 id="4-2、DISM-动词：-Dismount-Image-不存在（R7）"><a href="#4-2、DISM-动词：-Dismount-Image-不存在（R7）" class="headerlink" title="4-2、DISM 动词：&#x2F;Dismount-Image 不存在（R7）"></a>4-2、DISM 动词：&#x2F;Dismount-Image 不存在（R7）</h2><p>正确动词是 <strong><code>/Unmount-Image</code></strong>（<code>/Dismount-Image</code> 报 <code>错误: 87</code>），导致 wim 一直挂着占空间。</p>
 <h2 id="4-3、RestoreHealth-的源版本必须-≤-当前系统（R8）"><a href="#4-3、RestoreHealth-的源版本必须-≤-当前系统（R8）" class="headerlink" title="4-3、RestoreHealth 的源版本必须 ≤ 当前系统（R8）"></a>4-3、RestoreHealth 的源版本必须 ≤ 当前系统（R8）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell">dism /Online /Cleanup<span class="hljs-literal">-Image</span> /RestoreHealth /Source:WIM:install.wim:<span class="hljs-number">1</span><br><span class="hljs-comment"># 错误: 0x800f0915 找不到修复内容 —— 因为 wim 是 8037，系统是 7705，源比系统新</span><br></code></pre></td></tr></table></figure>
 
 <p>修复源要求<strong>同版本或更旧</strong>（或走 Windows Update）。</p>
@@ -476,7 +476,7 @@
 <p>AI 生成的序列化代码几乎从不带 <code>-Depth</code>，而默认深度只有 2——深层对象被静默截断成 <code>&quot;...&quot;</code>，是「AI 输出 JSON 看起来不对」的头号原因。</p>
 <h2 id="5-2、foreach-循环里误用-（R13）"><a href="#5-2、foreach-循环里误用-（R13）" class="headerlink" title="5-2、foreach 循环里误用 $_（R13）"></a>5-2、foreach 循环里误用 <code>$_</code>（R13）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$f</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">$files</span>) &#123; <span class="hljs-built_in">Write-Output</span> <span class="hljs-variable">$_</span> &#125;   <span class="hljs-comment"># $_ 不是 $f！是外层管道的当前对象或 $null</span><br><span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$f</span> <span class="hljs-keyword">in</span> <span class="hljs-variable">$files</span>) &#123; <span class="hljs-built_in">Write-Output</span> <span class="hljs-variable">$f</span> &#125;   <span class="hljs-comment"># 正确：用循环变量</span><br></code></pre></td></tr></table></figure>
 
-<p><code>$_</code> 是管道自动变量，只属于 <code>ForEach-Object &#123; &#125;</code> &#x2F; <code>Where-Object &#123; &#125;</code> 管道场景；<code>foreach</code> 语法循环里它是外层上下文（或空），AI 经常把两种迭代混着写。</p>
+<p><code>$_</code> 是管道自动变量，只属于 <code>ForEach-Object { }</code> &#x2F; <code>Where-Object { }</code> 管道场景；<code>foreach</code> 语法循环里它是外层上下文（或空），AI 经常把两种迭代混着写。</p>
 <h2 id="5-3、Remove-Item-传文件系统对象：按当前目录解析（R19）"><a href="#5-3、Remove-Item-传文件系统对象：按当前目录解析（R19）" class="headerlink" title="5-3、Remove-Item 传文件系统对象：按当前目录解析（R19）"></a>5-3、Remove-Item 传文件系统对象：按当前目录解析（R19）</h2><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-variable">$items</span> = <span class="hljs-built_in">Get-ChildItem</span> <span class="hljs-variable">$target</span> <span class="hljs-literal">-Force</span> | <span class="hljs-built_in">Where-Object</span> &#123; <span class="hljs-variable">$keep</span> <span class="hljs-operator">-notcontains</span> <span class="hljs-variable">$_</span>.Name &#125;<br><span class="hljs-built_in">Remove-Item</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Force</span> <span class="hljs-variable">$items</span><br><span class="hljs-comment"># ↑ PS 5.1 把对象经 ToString() 转成 -Path：DirectoryInfo 只返回目录名（如 about），</span><br><span class="hljs-comment">#   相对当前目录解析 → Cannot find path &#x27;C:\&lt;当前目录&gt;\about&#x27;（文件对象同样中招）</span><br><span class="hljs-built_in">Remove-Item</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Force</span> <span class="hljs-literal">-Path</span> <span class="hljs-variable">$items</span>.FullName    <span class="hljs-comment"># 正确：显式完整路径</span><br><span class="hljs-built_in">Get-ChildItem</span> <span class="hljs-variable">$target</span> <span class="hljs-literal">-Force</span> | <span class="hljs-built_in">Remove-Item</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Force</span>  <span class="hljs-comment"># 或管道传参（按 PSPath 绑定）</span><br></code></pre></td></tr></table></figure>
 
 <p><code>Get-ChildItem</code> 拿到的对象直接塞给 <code>Remove-Item</code> 是 AI 最爱写的形态；在 PS 5.1 上会按当前目录重新解析，<code>DirectoryInfo.ToString()</code> 只返回名字，目录对象必炸。<strong>用 <code>-Path $items.FullName</code> 或管道传参</strong>，别把对象当位置参数。</p>

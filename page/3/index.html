@@ -83,7 +83,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -338,15 +338,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/09/bigdata/ranger-deploy-tuning-20260810/" target="_self">
-          Ranger 部署与调优指南
+        <a href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
+          Kubernetes 常见问题排查
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/ranger-deploy-tuning-20260810/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
         <div>
-          Ranger 是 Hadoop 生态的集中授权与审计系统：管理员在网页上配置”谁能访问哪些资源、什么权限”，各组件（HDFS&#x2F;Hive&#x2F;Kafka&#x2F;YARN）通过内置插件实时拦截执行。与 Kerberos（认证：你是谁）配合，Ranger 管授权（你能做什么），审计（你做了什么）。本文覆盖原理、部署、参数优化与常见问题。  底层原理架构三件套123456Ranger
+          K8S 排障有固定套路：先看事件，再看日志，最后看资源状态。绝大多数问题能通过 kubectl describe、kubectl logs、kubectl get events 三步定位。本文按”Pod 起不来 → 网络不通 → 存储异常 → 控制面异常”的顺序整理高频问题。  一、Pod 层问题1. Pod 一直 Pending排查路径：kubectl describe pod xxx 看 E
         </div>
       </a>
 
@@ -370,7 +370,7 @@
     
       <span class="category-chain">
         
-  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
+  <a href="/categories/linux/" class="category-chain-item">linux</a>
   
   
 
@@ -387,9 +387,9 @@
             
               <a href="/tags/2026/">#2026</a>
             
-              <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
+              <a href="/tags/kubernetes/">#kubernetes</a>
             
-              <a href="/tags/ranger/">#ranger</a>
+              <a href="/tags/k8s/">#k8s</a>
             
           </div>
         
@@ -598,6 +598,71 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2026/08/09/middleware/nacos-tuning-20260810/" target="_self">
+          Nacos 生产调优实践
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/middleware/nacos-tuning-20260810/" target="_self">
+        <div>
+          Nacos 的调优重点是容量与稳定性：能承载多少服务实例、多少配置变更、客户端长连接（gRPC）与推送如何并发。单机 Derby 模式只配测试；生产调优的第一动作就是外接 MySQL 并组成 3 节点集群。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    JVM 堆（-Xms/-Xmx） 1G 实例数与配置量决定；几万实例规模 4~8G 足够，堆
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-09 16:00" pubdate>
+              2026-08-09
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/middleware/" class="category-chain-item">middleware</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
+            
+              <a href="/tags/nacos/">#nacos</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2026/08/09/middleware/redis-tuning-20260810/" target="_self">
           Redis 生产调优实践
         </a>
@@ -780,71 +845,6 @@
               <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
             
               <a href="/tags/zookeeper/">#zookeeper</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/middleware/nacos-tuning-20260810/" target="_self">
-          Nacos 生产调优实践
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/middleware/nacos-tuning-20260810/" target="_self">
-        <div>
-          Nacos 的调优重点是容量与稳定性：能承载多少服务实例、多少配置变更、客户端长连接（gRPC）与推送如何并发。单机 Derby 模式只配测试；生产调优的第一动作就是外接 MySQL 并组成 3 节点集群。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    JVM 堆（-Xms/-Xmx） 1G 实例数与配置量决定；几万实例规模 4~8G 足够，堆
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/middleware/" class="category-chain-item">middleware</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
-            
-              <a href="/tags/nacos/">#nacos</a>
             
           </div>
         
@@ -1173,69 +1173,6 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/08/bigdata/tez-20260809/" target="_self">
-          Tez 底层原理与知识要点
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/08/bigdata/tez-20260809/" target="_self">
-        <div>
-          Tez 是 Apache 旗下的 DAG 计算引擎，脱胎于 MapReduce，用于替代 MR 执行多阶段复杂作业。它把”多轮 MR 写盘”改成”一个 DAG 内存流转”，性能提升肉眼可见，也是 Hive 默认执行引擎之一。  一、Tez 的定位与背景MapReduce 的缺陷很明确：一次作业只能表达 Map → Reduce 两个阶段，复杂的分析（比如 Hive SQL）会被翻译成一串串 MR
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-08 16:00" pubdate>
-              2026-08-08
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/tez/">#tez</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
         <a href="/2026/08/08/bigdata/yarn-20260809/" target="_self">
           Yarn 底层原理与知识要点
         </a>
@@ -1286,6 +1223,69 @@
               <a href="/tags/2026/">#2026</a>
             
               <a href="/tags/yarn/">#yarn</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/08/08/bigdata/tez-20260809/" target="_self">
+          Tez 底层原理与知识要点
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/08/bigdata/tez-20260809/" target="_self">
+        <div>
+          Tez 是 Apache 旗下的 DAG 计算引擎，脱胎于 MapReduce，用于替代 MR 执行多阶段复杂作业。它把”多轮 MR 写盘”改成”一个 DAG 内存流转”，性能提升肉眼可见，也是 Hive 默认执行引擎之一。  一、Tez 的定位与背景MapReduce 的缺陷很明确：一次作业只能表达 Map → Reduce 两个阶段，复杂的分析（比如 Hive SQL）会被翻译成一串串 MR
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-08 16:00" pubdate>
+              2026-08-08
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/tez/">#tez</a>
             
           </div>
         
@@ -1551,15 +1551,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/08/middleware/zookeeper-20260809/" target="_self">
-          Zookeeper 底层原理与知识要点
+        <a href="/2026/08/08/middleware/redis-20260809/" target="_self">
+          Redis 底层原理与知识要点
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/08/middleware/zookeeper-20260809/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/08/middleware/redis-20260809/" target="_self">
         <div>
-          本文从 Zookeeper 的数据模型、ZAB 协议、Leader 选举、会话机制出发，梳理分布式协调服务的底层原理，最后给出常见问题的排查思路。  概述Zookeeper 是 Apache 开源的分布式协调服务，用于解决分布式系统中的一致性、数据发布订阅、命名服务、分布式锁、集群管理等问题。              Zookeeper 的核心定位是”小数据的协调”，它存储的数据量很小（一般建
+          本文总结 Redis 的核心底层原理：数据结构实现、单线程模型、持久化机制、过期与淘汰策略、缓存三大问题、高可用方案以及常见问题排查要点，作为个人技术笔记。  五种基础数据结构与底层实现string：SDSstring 底层是 SDS（Simple Dynamic String），而非 C 字符串：  带长度字段，获取长度 O(1) 预分配空间 + 惰性释放，减少内存重分配次数 二进制安全，可存
         </div>
       </a>
 
@@ -1600,7 +1600,7 @@
             
               <a href="/tags/2026/">#2026</a>
             
-              <a href="/tags/zookeeper/">#zookeeper</a>
+              <a href="/tags/redis/">#redis</a>
             
           </div>
         

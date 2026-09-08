@@ -92,7 +92,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -436,7 +436,7 @@
             <p>分区是 Kafka 并行度的来源：生产者按分区并行写、消费者按分区并行读。分区数越多，吞吐上限越高，但也带来更多文件句柄与副本开销，并非越多越好。</p> 
           </div>
 
-<h2 id="存储原理"><a href="#存储原理" class="headerlink" title="存储原理"></a>存储原理</h2><h3 id="分区与段（Segment）"><a href="#分区与段（Segment）" class="headerlink" title="分区与段（Segment）"></a>分区与段（Segment）</h3><p>每个 Partition 在磁盘上是一个目录（<code>topic-分区号</code>），目录内按<strong>段（Segment）</strong>组织数据：</p>
+<h2 id="存储原理"><a href="#存储原理" class="headerlink" title="存储原理"></a>存储原理</h2><h3 id="分区与段（Segment）"><a href="#分区与段（Segment）" class="headerlink" title="分区与段（Segment）"></a>分区与段（Segment）</h3><p>每个 Partition 在磁盘上是一个目录（<code>topic-分区号</code>），目录内按**段（Segment）**组织数据：</p>
 <ul>
 <li><code>.log</code>：消息数据文件，消息按 offset 顺序追加写入。</li>
 <li><code>.index</code>：稀疏索引文件，记录 offset 到物理位置的映射（消息在文件中的字节偏移）。</li>

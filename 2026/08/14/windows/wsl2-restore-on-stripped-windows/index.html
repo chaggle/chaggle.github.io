@@ -33,14 +33,14 @@
 <meta property="article:published_time" content="2026-08-14T15:00:00.000Z">
 <meta property="article:modified_time" content="2026-09-08T04:02:18.128Z">
 <meta property="article:author" content="chaggle">
-<meta property="article:tag" content="Windows">
 <meta property="article:tag" content="DISM">
-<meta property="article:tag" content="踩坑">
-<meta property="article:tag" content="WSL2">
 <meta property="article:tag" content="Docker">
-<meta property="article:tag" content="容器">
 <meta property="article:tag" content="MSI">
+<meta property="article:tag" content="WSL2">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="容器">
 <meta property="article:tag" content="系统重装">
+<meta property="article:tag" content="踩坑">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -98,7 +98,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -355,7 +355,7 @@
         
         
         
-          63 分钟
+          62 分钟
         
       </span>
     
@@ -457,7 +457,7 @@
 </blockquote>
 <h3 id="3-1-直接启用功能-→-功能名未知"><a href="#3-1-直接启用功能-→-功能名未知" class="headerlink" title="3.1 直接启用功能 → 功能名未知"></a>3.1 直接启用功能 → 功能名未知</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux, VirtualMachinePlatform -All<br># 错误: 0x800f080c 功能名称 Microsoft-Windows-Subsystem-Linux 未知<br></code></pre></td></tr></table></figure>
 
-<p><code>wsl --install</code> 也是同样的结局（<code>WSL_E_INSTALL_COMPONENT_FAILED</code>）。**”功能名未知”意味着功能包彻底不在镜像里，不是”未启用”**。</p>
+<p><code>wsl --install</code> 也是同样的结局（<code>WSL_E_INSTALL_COMPONENT_FAILED</code>）。<strong>“功能名未知”意味着功能包彻底不在镜像里，不是”未启用”</strong>。</p>
 <h3 id="3-2-下载官方-ISO：一条-8-5GB-的下载历险"><a href="#3-2-下载官方-ISO：一条-8-5GB-的下载历险" class="headerlink" title="3.2 下载官方 ISO：一条 8.5GB 的下载历险"></a>3.2 下载官方 ISO：一条 8.5GB 的下载历险</h3><ul>
 <li>Fido 脚本（Rufus 作者维护）生成微软官方直链：<code>software.download.prss.microsoft.com</code>，带 24 小时时效令牌。</li>
 <li><strong>单连接被限速 1.5MB&#x2F;s</strong> → 实测发现 CDN 支持 Range 请求 → <strong>分段并行下载</strong>，聚合速度冲到 <strong>74MB&#x2F;s</strong>，8.5GB 几分钟搞定。</li>
@@ -551,13 +551,13 @@
 <li><strong>MSI 注册层</strong>：产品注册信息里 <code>DisplayVersion</code> 为 2.7.11.0、<code>InstallState</code> 为 5（已安装），但 <strong><code>InstallLocation</code> 为空</strong>——这与 WSL 官方仓库 issue #12623 中 WSL 团队确认的根因完全吻合：<strong>InstallLocation 注册表值缺失，手动重装可解</strong>。</li>
 <li><strong>手动安装 MSI</strong>：从 GitHub Releases 下载同版本 MSI（wsl.2.7.11.0.x64.msi）执行 <code>msiexec /i</code>，<strong>退出码 1603</strong>。verbose 日志给出两个关键信号：属性表里 <code>MsiSystemRebootPending = 1</code>（安装器判定系统存在待重启状态），以及自定义操作 <code>ValidateInstall</code> 返回 3（失败）。</li>
 <li><strong>追踪待重启状态来源</strong>：常见的重启标记（CBS RebootPending、WU RebootRequired、RunOnce）都不存在，真正的来源是 <strong><code>PendingFileRenameOperations</code>——里面有 70 条 Norton 卸载残留的删除队列</strong>（这台封装镜像里 Norton 服务早已停用，但删除队列一直没清）。MSI 正是据此判定”系统待重启”。</li>
-<li><strong>镜像封装残留</strong>：<code>WindowsUpdate\Auto Update</code> 下的 **<code>IsOOBEInProgress = 1</code>**（首次开机流程标记）也是封装遗留，同样会干扰系统级安装。</li>
+<li><strong>镜像封装残留</strong>：<code>WindowsUpdate\Auto Update</code> 下的 <strong><code>IsOOBEInProgress = 1</code></strong>（首次开机流程标记）也是封装遗留，同样会干扰系统级安装。</li>
 </ol>
 <h3 id="4-3-三个修复动作"><a href="#4-3-三个修复动作" class="headerlink" title="4.3 三个修复动作"></a>4.3 三个修复动作</h3><p>按”从轻到重”的顺序执行：</p>
 <ol>
 <li><strong>清除 <code>IsOOBEInProgress</code> 残留标记</strong>（置 0）→ 重试，无效，错误依旧。</li>
-<li>**备份并清空 <code>PendingFileRenameOperations</code>**（先 <code>reg export</code> 备份整个 Session Manager 键到 <code>session_manager_backup.reg</code>，再删除该值）→ <code>MsiSystemRebootPending</code> 消失，但 <code>ValidateInstall</code> 仍然返回 3，1603 依旧。</li>
-<li><strong>关键一步：先卸载、再全新安装</strong>。既然同版本 MSI 进入的是”维护模式&#x2F;重配置”路径（日志里 <code>Skipping RemoveExistingProducts: current configuration is maintenance mode or an uninstall</code>），那就 <code>msiexec /x &#123;497CB23D-8747-4047-A079-DD98E0EDFC18&#125;</code> 彻底卸载产品，随后 <code>msiexec /i</code> 全新安装 → <strong>退出码 0，安装成功</strong>。</li>
+<li><strong>备份并清空 <code>PendingFileRenameOperations</code></strong>（先 <code>reg export</code> 备份整个 Session Manager 键到 <code>session_manager_backup.reg</code>，再删除该值）→ <code>MsiSystemRebootPending</code> 消失，但 <code>ValidateInstall</code> 仍然返回 3，1603 依旧。</li>
+<li><strong>关键一步：先卸载、再全新安装</strong>。既然同版本 MSI 进入的是”维护模式&#x2F;重配置”路径（日志里 <code>Skipping RemoveExistingProducts: current configuration is maintenance mode or an uninstall</code>），那就 <code>msiexec /x {497CB23D-8747-4047-A079-DD98E0EDFC18}</code> 彻底卸载产品，随后 <code>msiexec /i</code> 全新安装 → <strong>退出码 0，安装成功</strong>。</li>
 </ol>
 <p>修复效果立竿见影：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">$ wsl --version<br>WSL 版本: 2.7.11.0<br>内核版本: 6.18.33.2-2<br>WSLg 版本: 1.0.73.2<br>默认版本: 2<br></code></pre></td></tr></table></figure>
@@ -570,11 +570,11 @@
 <li><strong>PATH</strong>：安装器已将 <code>C:\Program Files\Docker\Docker\resources\bin</code> 写入系统 PATH。若在旧终端里遇到 <code>docker-credential-desktop: executable file not found</code>，是会话 PATH 未刷新的表象，新开终端即正常。</li>
 </ol>
 <h2 id="五、经验总结"><a href="#五、经验总结" class="headerlink" title="五、经验总结"></a>五、经验总结</h2><ol>
-<li>**”功能名未知”（0x800f080c）≠ “功能未启用”**：前者说明镜像里根本没这个功能，任何 &#x2F;Source 都救不了。</li>
+<li><strong>“功能名未知”（0x800f080c）≠ “功能未启用”</strong>：前者说明镜像里根本没这个功能，任何 &#x2F;Source 都救不了。</li>
 <li><strong>深度精简镜像（Ghost 版）的升级修复并非无解，但要补齐运行时组件</strong>：setup 的 downlevel 阶段强依赖当前系统的迁移框架（migcore.dll）、迁移插件（<code>%SYSTEM32%\migration\</code>）和 WinRE，精简系统删掉的恰恰是这些。报错 <code>0x80070490</code>（找不到元素）几乎总是”某个被删的运行时组件”的信号，去 <code>migration</code> 和 <code>Recovery</code> 目录与官方 wim 对账补齐即可。</li>
 <li><strong>静默升级失败 ≠ 升级无望</strong>：<code>/quiet</code> 模式下任意 DLP 动作失败即中止；改用<strong>交互式升级</strong>（GUI）后同一套管线能走得更远，错误信息也更明确。</li>
 <li><strong>硬件虚拟化支持 ≠ 系统能用 WSL2</strong>：WSL2 需要 <code>Microsoft-Windows-Subsystem-Linux</code> + <code>VirtualMachinePlatform</code> 两个系统功能，缺一个都是 0x8007041d。</li>
-<li><strong>“灾难性故障 E_UNEXPECTED” 的排查顺序</strong>：先看 MSI verbose 日志（<code>msiexec /i ... /l*v</code>），定位失败的 custom action 与 <code>MsiSystemRebootPending</code> 属性；再反向追踪待重启标记的来源（<code>PendingFileRenameOperations</code>、CBS、WU），清掉残留后再重试。**”升级进行中”的判定卡死，往往不是缺文件，而是残留状态没清**。</li>
+<li><strong>“灾难性故障 E_UNEXPECTED” 的排查顺序</strong>：先看 MSI verbose 日志（<code>msiexec /i ... /l*v</code>），定位失败的 custom action 与 <code>MsiSystemRebootPending</code> 属性；再反向追踪待重启标记的来源（<code>PendingFileRenameOperations</code>、CBS、WU），清掉残留后再重试。<strong>“升级进行中”的判定卡死，往往不是缺文件，而是残留状态没清</strong>。</li>
 <li><strong>同版本 MSI 修复失败时，先卸载再装</strong>：维护模式（重配置）走的是另一条执行路径，<code>ValidateInstall</code> 等自定义操作的行为与全新安装不同；卸载后全新安装常常直接绕开问题。</li>
 <li><strong>封装&#x2F;克隆镜像的残留标记会以奇怪的方式阻塞系统级安装</strong>：<code>IsOOBEInProgress</code>、Norton 删除队列这类与”当前任务”无关的残留，会通过待重启判定间接导致 MSI 安装失败（1603）。排查系统级安装失败时，值得把这类”体检项”纳入检查清单。</li>
 <li><strong>自动化排查的黄金法则</strong>：每一步都留日志、验证产物、先小样后大样（先下 10MB 验内容再下 8.5GB）。</li>

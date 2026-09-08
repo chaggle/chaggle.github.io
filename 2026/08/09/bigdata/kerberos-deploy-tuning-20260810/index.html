@@ -34,8 +34,8 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.120Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
-<meta property="article:tag" content="部署">
 <meta property="article:tag" content="kerberos">
+<meta property="article:tag" content="部署">
 <meta name="twitter:card" content="summary_large_image">
   
   
@@ -93,7 +93,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -350,7 +350,7 @@
         
         
         
-          31 分钟
+          30 分钟
         
       </span>
     
@@ -501,11 +501,11 @@
 <li><strong>排障工具链</strong>：<code>klist</code>（看票据）、<code>kadmin</code>（查 principal）、KDC 日志（&#x2F;var&#x2F;log&#x2F;krb5kdc.log）定位认证失败</li>
 </ul>
 <h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><ul>
-<li>**<code>Clock skew too great (X &gt; 300 seconds)</code>**：时钟偏差——先 NTPdate 校准所有节点，别急着放宽 clockskew</li>
-<li>**<code>Ticket expired</code>**：票据过期——kinit 续票或刷新 delegation token；长作业必须规划续期</li>
-<li>**<code>Server not found in Kerberos database</code>**：principal 拼写&#x2F;格式错误，或实例名与节点 hostname 不一致</li>
-<li>**<code>Decrypt integrity check failed</code>**：keytab 与 KDC 密钥不一致（换过密码&#x2F;keytab 损坏）——重新 <code>addprinc -randkey</code> + 导出</li>
-<li>**<code>kinit: Client not found</code>**：principal 不存在；确认 realm 大小写（REALM 惯例全大写）</li>
+<li><strong><code>Clock skew too great (X &gt; 300 seconds)</code></strong>：时钟偏差——先 NTPdate 校准所有节点，别急着放宽 clockskew</li>
+<li><strong><code>Ticket expired</code></strong>：票据过期——kinit 续票或刷新 delegation token；长作业必须规划续期</li>
+<li><strong><code>Server not found in Kerberos database</code></strong>：principal 拼写&#x2F;格式错误，或实例名与节点 hostname 不一致</li>
+<li><strong><code>Decrypt integrity check failed</code></strong>：keytab 与 KDC 密钥不一致（换过密码&#x2F;keytab 损坏）——重新 <code>addprinc -randkey</code> + 导出</li>
+<li><strong><code>kinit: Client not found</code></strong>：principal 不存在；确认 realm 大小写（REALM 惯例全大写）</li>
 <li><strong>开启 Kerberos 后 HDFS 报权限失败</strong>：认证通过但授权失败——检查用户映射（<code>hadoop.security.auth_to_local</code> 规则）</li>
 </ul>
 <h2 id="部署检查清单"><a href="#部署检查清单" class="headerlink" title="部署检查清单"></a>部署检查清单</h2><ol>
@@ -637,8 +637,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/hdfs-tuning-20260810/" title="HDFS 生产调优实践">
-                        <span class="hidden-mobile">HDFS 生产调优实践</span>
+                      <a href="/2026/08/09/bigdata/ranger-deploy-tuning-20260810/" title="Ranger 部署与调优指南">
+                        <span class="hidden-mobile">Ranger 部署与调优指南</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

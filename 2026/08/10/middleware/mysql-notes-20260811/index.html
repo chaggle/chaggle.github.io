@@ -45,10 +45,10 @@
 <meta property="article:modified_time" content="2026-09-08T04:02:18.125Z">
 <meta property="article:author" content="chaggle">
 <meta property="article:tag" content="2026">
+<meta property="article:tag" content="innodb">
 <meta property="article:tag" content="middleware">
 <meta property="article:tag" content="mysql">
 <meta property="article:tag" content="sql">
-<meta property="article:tag" content="innodb">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://chaggle.github.io/images/SQL/redo_log.png">
   
@@ -107,7 +107,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -494,7 +494,7 @@
 
 <p>union 会去重，union all 不会去重；如果直接用 <code>where university = &#39;山东大学&#39; or gender = &#39;male&#39;</code> 也会去重。</p>
 <blockquote>
-<p>练习参考：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/exam/oj?tab=SQL%E7%AF%87&amp;topicId=199">https://www.nowcoder.com/exam/oj?tab=SQL%E7%AF%87&amp;topicId=199</a></p>
+<p>练习参考：<a target="_blank" rel="noopener" href="https://www.nowcoder.com/exam/oj?tab=SQL%E7%AF%87&topicId=199">https://www.nowcoder.com/exam/oj?tab=SQL%E7%AF%87&amp;topicId=199</a></p>
 </blockquote>
 <h2 id="二、MySQL-原理"><a href="#二、MySQL-原理" class="headerlink" title="二、MySQL 原理"></a>二、MySQL 原理</h2><h3 id="redo-log-与-bin-log-两种日志的区别"><a href="#redo-log-与-bin-log-两种日志的区别" class="headerlink" title="redo-log 与 bin-log 两种日志的区别"></a>redo-log 与 bin-log 两种日志的区别</h3><p>redo-log 与 bin-log 两种日志是 InnoDB 数据库引擎为了满足事务的持久性与原子性而引入的。其中，redo-log 是 InnoDB 的特性，bin-log 是 MySQL 中 Server 层的日志。</p>
 <h4 id="redo-log-日志"><a href="#redo-log-日志" class="headerlink" title="redo-log 日志"></a>redo-log 日志</h4><blockquote>
@@ -676,7 +676,7 @@
 <p><img src="/images/SQL/explain3.png" srcset="/img/loading.gif" lazyload></p>
 <p>可见，增加索引后可以将全表查询变为索引查询，type 等字段发生改变，但是 using where 与 using filesort 还是未能优化掉，所以说此条 SQL 语句还能继续进行相应的优化。</p>
 <p>而 SQL 语句的优化，即是我们之前说的，理解 SQL 语句在 MySQL 中的执行顺序，那么按照执行顺序进行索引的优化即是最好。比如我们这里是先查 bid，再查 typeid 与 authorid。但是 MySQL 中，select 语句执行时在 where 之后，所以优化时，索引应为 (typeid, authorid, bid)。</p>
-<p><strong>那么索引 bid 是否能去除呢？</strong>这里我选择不去除，因为虽然删除 bid 索引后，根据索引也能回表进行查询，但是如果只查一次索引即可得到数据，还是建议只查索引。虽然这样会导致索引很大，但是牺牲空间换时间也是一种常用的做法。</p>
+<p>**那么索引 bid 是否能去除呢？**这里我选择不去除，因为虽然删除 bid 索引后，根据索引也能回表进行查询，但是如果只查一次索引即可得到数据，还是建议只查索引。虽然这样会导致索引很大，但是牺牲空间换时间也是一种常用的做法。</p>
 <p>继续回到原 SQL 语句：</p>
 <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">select</span> bid <span class="hljs-keyword">from</span> book <span class="hljs-keyword">where</span> typeid <span class="hljs-keyword">in</span> (<span class="hljs-number">2</span>,<span class="hljs-number">3</span>) <span class="hljs-keyword">and</span> authorid <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">order</span> <span class="hljs-keyword">by</span> typeid <span class="hljs-keyword">desc</span>;<br>explain <span class="hljs-keyword">select</span> bid <span class="hljs-keyword">from</span> book <span class="hljs-keyword">where</span> typeid <span class="hljs-keyword">in</span> (<span class="hljs-number">2</span>,<span class="hljs-number">3</span>) <span class="hljs-keyword">and</span> authorid <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">order</span> <span class="hljs-keyword">by</span> typeid <span class="hljs-keyword">desc</span>;<br></code></pre></td></tr></table></figure>
 

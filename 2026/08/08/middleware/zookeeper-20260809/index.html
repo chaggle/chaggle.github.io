@@ -92,7 +92,7 @@
 
 
   
-<meta name="generator" content="Hexo 7.3.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -496,7 +496,7 @@
             <p>过半提交保证了任意两条事务不会在不同机器上以相反顺序被应用：因为任何过半集合必有交集。这就是 ZK 容忍少数节点故障（容忍 2 台挂 1 台）的理论依据。</p> 
           </div>
 
-<h3 id="阶段二：崩溃恢复（Leader-故障）"><a href="#阶段二：崩溃恢复（Leader-故障）" class="headerlink" title="阶段二：崩溃恢复（Leader 故障）"></a>阶段二：崩溃恢复（Leader 故障）</h3><p>Leader 崩溃后，集群进入崩溃恢复阶段，选出新 Leader，并把旧 Leader 已经提交但未同步的事务通过<strong>截断（truncate）</strong>或<strong>同步（sync）</strong>对齐到新 Leader 的状态：</p>
+<h3 id="阶段二：崩溃恢复（Leader-故障）"><a href="#阶段二：崩溃恢复（Leader-故障）" class="headerlink" title="阶段二：崩溃恢复（Leader 故障）"></a>阶段二：崩溃恢复（Leader 故障）</h3><p>Leader 崩溃后，集群进入崩溃恢复阶段，选出新 Leader，并把旧 Leader 已经提交但未同步的事务通过**截断（truncate）<strong>或</strong>同步（sync）**对齐到新 Leader 的状态：</p>
 <ul>
 <li>新 Leader 必须是<strong>数据最新</strong>（ZXID 最大）的节点</li>
 <li>对落后节点：把超过新 Leader ZXID 的未提交事务截断丢弃</li>
@@ -743,9 +743,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/08/middleware/nacos-20260809/" title="Nacos 底层原理与知识要点">
+                      <a href="/2026/08/08/middleware/rocketmq-20260809/" title="RocketMQ 底层原理与知识要点">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Nacos 底层原理与知识要点</span>
+                        <span class="hidden-mobile">RocketMQ 底层原理与知识要点</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -753,8 +753,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/08/middleware/redis-20260809/" title="Redis 底层原理与知识要点">
-                        <span class="hidden-mobile">Redis 底层原理与知识要点</span>
+                      <a href="/2026/07/30/invest/review-20260730/" title="7.30复盘 - 越涨越安全，越跌越不安全">
+                        <span class="hidden-mobile">7.30复盘 - 越涨越安全，越跌越不安全</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
