@@ -474,15 +474,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/10/bigdata/juicefs-deploy-tuning-20260811/" target="_self">
-          JuiceFS 原理、部署与调优指南
+        <a href="/2026/08/10/bigdata/hudi-deploy-tuning-20260811/" target="_self">
+          Hudi 原理、部署与调优指南
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/10/bigdata/juicefs-deploy-tuning-20260811/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/10/bigdata/hudi-deploy-tuning-20260811/" target="_self">
         <div>
-          JuiceFS 是”元数据 + 数据分离”的分布式文件系统：数据放对象存储，元数据放数据库，本地留一层缓存。它给大数据底座带来的价值是存算分离的 POSIX 入口——Hadoop 生态、AI 训练、容器都挂同一份数据。本文覆盖原理、部署（客户端&#x2F;Hadoop SDK&#x2F;CSI）、参数优化与常见问题。  底层原理速览 三件套架构：对象存储（存数据）+ 元数据引擎（存目录&#x2F
+          Hudi 是 Uber 开源的增量数据湖框架：给”不可变”的数据湖加上更新与增量读取能力。它与 Iceberg、Paimon 并称湖格式三兄弟，特点是 Copy-on-Write &#x2F; Merge-on-Read 双表型与成熟的索引体系。本文覆盖原理、集成部署（Spark&#x2F;Flink）、参数优化与常见问题。  底层原理速览 两种表类型： COW（Copy-on-Write，写时
         </div>
       </a>
 
@@ -525,9 +525,9 @@
             
               <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
             
-              <a href="/tags/juicefs/">#juicefs</a>
+              <a href="/tags/%E6%B9%96%E4%BB%93/">#湖仓</a>
             
-              <a href="/tags/%E5%AD%98%E5%82%A8/">#存储</a>
+              <a href="/tags/hudi/">#hudi</a>
             
           </div>
         
@@ -809,6 +809,136 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2026/08/09/linux/k8s-principle-20260810/" target="_self">
+          Kubernetes 底层原理
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-principle-20260810/" target="_self">
+        <div>
+          Kubernetes（K8S）是容器编排的事实标准。理解它的底层原理，记住一条主线就够：声明式 API + 控制器循环——用户声明”我要 3 个副本”，控制器不停地对比”现状”与”期望”并拉齐。本文梳理控制面、数据面、调度、网络、存储五大块。  整体架构1234567891011121314┌─ 控制面（Master）────────────────────────┐│  kube-apiser
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-09 16:00" pubdate>
+              2026-08-09
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/linux/" class="category-chain-item">linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/kubernetes/">#kubernetes</a>
+            
+              <a href="/tags/k8s/">#k8s</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/08/09/linux/k8s-tuning-20260810/" target="_self">
+          Kubernetes 部署参数优化
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-tuning-20260810/" target="_self">
+        <div>
+          K8S 部署优化分两层：集群层（控制面规格、etcd 磁盘、系统参数）与工作负载层（requests&#x2F;limits、调度策略、扩缩容）。本文给出 8C16G &#x2F; 32C256G &#x2F; 64C512G 三种节点规格下的部署建议，以及大数据&#x2F;中间件组件容器化的关键参数。  集群层优化节点规格规划   角色 规格 说明    控制面（etcd+apiserver+
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-09 16:00" pubdate>
+              2026-08-09
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/linux/" class="category-chain-item">linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/kubernetes/">#kubernetes</a>
+            
+              <a href="/tags/k8s/">#k8s</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2026/08/09/bigdata/components-deploy-all-20260810/" target="_self">
           大数据与中间件组件部署总览
         </a>
@@ -861,71 +991,6 @@
               <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
             
               <a href="/tags/bigdata/">#bigdata</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" target="_self">
-          DataSophon 部署大数据组件：参数说明与优化实践
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" target="_self">
-        <div>
-          本文基于本地源码工程（datasophon，2.0.0 分支，对应 datasophon-api/src/main/resources/meta/DDP-2.0.0）梳理 DataSophon 的组件部署机制：服务如何定义、参数如何组织、平台如何自动注入变量，并逐一给出核心组件的参数说明与优化建议。此前的手工部署与调优系列（HDFS&#x2F;YARN&#x2F;Hive&#x2F;Spark&
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
-            
-              <a href="/tags/datasophon/">#datasophon</a>
             
           </div>
         
@@ -1004,15 +1069,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/09/bigdata/hdfs-tuning-20260810/" target="_self">
-          HDFS 生产调优实践
+        <a href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" target="_self">
+          DataSophon 部署大数据组件：参数说明与优化实践
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/hdfs-tuning-20260810/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" target="_self">
         <div>
-          HDFS 的调优思路只有一条主线：NameNode 是瓶颈，DataNode 是 IO。NameNode 吃内存（元数据全在堆里），DataNode 吃磁盘与网络。所以调优时先算两笔账：集群的块数决定 NameNode 堆要多大，节点的磁盘吞吐决定副本数与块大小。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    dfs.blocksize 128
+          本文基于本地源码工程（datasophon，2.0.0 分支，对应 datasophon-api/src/main/resources/meta/DDP-2.0.0）梳理 DataSophon 的组件部署机制：服务如何定义、参数如何组织、平台如何自动注入变量，并逐一给出核心组件的参数说明与优化建议。此前的手工部署与调优系列（HDFS&#x2F;YARN&#x2F;Hive&#x2F;Spark&
         </div>
       </a>
 
@@ -1053,74 +1118,9 @@
             
               <a href="/tags/2026/">#2026</a>
             
-              <a href="/tags/hdfs/">#hdfs</a>
+              <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
             
-              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/bigdata/hive-tuning-20260810/" target="_self">
-          Hive 生产调优实践
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/hive-tuning-20260810/" target="_self">
-        <div>
-          Hive 调优的抓手分三层：执行引擎（MR&#x2F;Tez&#x2F;Spark 的选择）、单作业参数（并行度、MapJoin、Reducer 数）、数仓建设（分区、文件格式、小文件）。前两层是调参数，第三层是调习惯——数仓层的收益远大于参数层。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    hive.execution.engine mr
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/hive/">#hive</a>
-            
-              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
+              <a href="/tags/datasophon/">#datasophon</a>
             
           </div>
         
@@ -1184,6 +1184,136 @@
               <a href="/tags/2026/">#2026</a>
             
               <a href="/tags/flink/">#flink</a>
+            
+              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
+          Kubernetes 常见问题排查
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
+        <div>
+          K8S 排障有固定套路：先看事件，再看日志，最后看资源状态。绝大多数问题能通过 kubectl describe、kubectl logs、kubectl get events 三步定位。本文按”Pod 起不来 → 网络不通 → 存储异常 → 控制面异常”的顺序整理高频问题。  一、Pod 层问题1. Pod 一直 Pending排查路径：kubectl describe pod xxx 看 E
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-09 16:00" pubdate>
+              2026-08-09
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/linux/" class="category-chain-item">linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/kubernetes/">#kubernetes</a>
+            
+              <a href="/tags/k8s/">#k8s</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/2026/08/09/bigdata/hive-tuning-20260810/" target="_self">
+          Hive 生产调优实践
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/hive-tuning-20260810/" target="_self">
+        <div>
+          Hive 调优的抓手分三层：执行引擎（MR&#x2F;Tez&#x2F;Spark 的选择）、单作业参数（并行度、MapJoin、Reducer 数）、数仓建设（分区、文件格式、小文件）。前两层是调参数，第三层是调习惯——数仓层的收益远大于参数层。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    hive.execution.engine mr
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-09 16:00" pubdate>
+              2026-08-09
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/hive/">#hive</a>
             
               <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
             
@@ -1264,15 +1394,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/2026/08/09/bigdata/ranger-deploy-tuning-20260810/" target="_self">
-          Ranger 部署与调优指南
+        <a href="/2026/08/09/bigdata/hdfs-tuning-20260810/" target="_self">
+          HDFS 生产调优实践
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/ranger-deploy-tuning-20260810/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/bigdata/hdfs-tuning-20260810/" target="_self">
         <div>
-          Ranger 是 Hadoop 生态的集中授权与审计系统：管理员在网页上配置”谁能访问哪些资源、什么权限”，各组件（HDFS&#x2F;Hive&#x2F;Kafka&#x2F;YARN）通过内置插件实时拦截执行。与 Kerberos（认证：你是谁）配合，Ranger 管授权（你能做什么），审计（你做了什么）。本文覆盖原理、部署、参数优化与常见问题。  底层原理架构三件套123456Ranger
+          HDFS 的调优思路只有一条主线：NameNode 是瓶颈，DataNode 是 IO。NameNode 吃内存（元数据全在堆里），DataNode 吃磁盘与网络。所以调优时先算两笔账：集群的块数决定 NameNode 堆要多大，节点的磁盘吞吐决定副本数与块大小。部署安装见《大数据与中间件组件部署总览》。  核心参数与调优理解   参数 默认值 调优理解    dfs.blocksize 128
         </div>
       </a>
 
@@ -1313,9 +1443,9 @@
             
               <a href="/tags/2026/">#2026</a>
             
-              <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
+              <a href="/tags/hdfs/">#hdfs</a>
             
-              <a href="/tags/ranger/">#ranger</a>
+              <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
             
           </div>
         
@@ -1511,136 +1641,6 @@
               <a href="/tags/%E8%B0%83%E4%BC%98/">#调优</a>
             
               <a href="/tags/yarn/">#yarn</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
-          Kubernetes 常见问题排查
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-faq-20260810/" target="_self">
-        <div>
-          K8S 排障有固定套路：先看事件，再看日志，最后看资源状态。绝大多数问题能通过 kubectl describe、kubectl logs、kubectl get events 三步定位。本文按”Pod 起不来 → 网络不通 → 存储异常 → 控制面异常”的顺序整理高频问题。  一、Pod 层问题1. Pod 一直 Pending排查路径：kubectl describe pod xxx 看 E
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/linux/" class="category-chain-item">linux</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/kubernetes/">#kubernetes</a>
-            
-              <a href="/tags/k8s/">#k8s</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/linux/k8s-principle-20260810/" target="_self">
-          Kubernetes 底层原理
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-principle-20260810/" target="_self">
-        <div>
-          Kubernetes（K8S）是容器编排的事实标准。理解它的底层原理，记住一条主线就够：声明式 API + 控制器循环——用户声明”我要 3 个副本”，控制器不停地对比”现状”与”期望”并拉齐。本文梳理控制面、数据面、调度、网络、存储五大块。  整体架构1234567891011121314┌─ 控制面（Master）────────────────────────┐│  kube-apiser
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/linux/" class="category-chain-item">linux</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/kubernetes/">#kubernetes</a>
-            
-              <a href="/tags/k8s/">#k8s</a>
             
           </div>
         
