@@ -338,6 +338,75 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2026/08/10/bigdata/paimon-deploy-tuning-20260811/" target="_self">
+          Paimon 原理、部署与调优指南
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/10/bigdata/paimon-deploy-tuning-20260811/" target="_self">
+        <div>
+          Paimon（原 Flink Table Store，Apache 孵化项目）是”流式数据湖仓”：在湖格式上叠加 LSM 结构与 Changelog，让 Flink 能对湖表做流读流写，主键表支持 CDC 同步与行级更新。本文覆盖原理（LSM&#x2F;Bucket&#x2F;Changelog）、集成部署（Flink&#x2F;Spark）、参数优化与常见问题。  底层原理速览 表类型：主键表
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-08-10 16:00" pubdate>
+              2026-08-10
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/bigdata/" class="category-chain-item">bigdata</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/2026/">#2026</a>
+            
+              <a href="/tags/%E9%83%A8%E7%BD%B2/">#部署</a>
+            
+              <a href="/tags/flink/">#flink</a>
+            
+              <a href="/tags/%E6%B9%96%E4%BB%93/">#湖仓</a>
+            
+              <a href="/tags/paimon/">#paimon</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2026/08/10/bigdata/iceberg-deploy-tuning-20260811/" target="_self">
           Iceberg 原理、部署与调优指南
         </a>
@@ -1535,71 +1604,6 @@
       <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-principle-20260810/" target="_self">
         <div>
           Kubernetes（K8S）是容器编排的事实标准。理解它的底层原理，记住一条主线就够：声明式 API + 控制器循环——用户声明”我要 3 个副本”，控制器不停地对比”现状”与”期望”并拉齐。本文梳理控制面、数据面、调度、网络、存储五大块。  整体架构1234567891011121314┌─ 控制面（Master）────────────────────────┐│  kube-apiser
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-09 16:00" pubdate>
-              2026-08-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/linux/" class="category-chain-item">linux</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/2026/">#2026</a>
-            
-              <a href="/tags/kubernetes/">#kubernetes</a>
-            
-              <a href="/tags/k8s/">#k8s</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/09/linux/k8s-tuning-20260810/" target="_self">
-          Kubernetes 部署参数优化
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/09/linux/k8s-tuning-20260810/" target="_self">
-        <div>
-          K8S 部署优化分两层：集群层（控制面规格、etcd 磁盘、系统参数）与工作负载层（requests&#x2F;limits、调度策略、扩缩容）。本文给出 8C16G &#x2F; 32C256G &#x2F; 64C512G 三种节点规格下的部署建议，以及大数据&#x2F;中间件组件容器化的关键参数。  集群层优化节点规格规划   角色 规格 说明    控制面（etcd+apiserver+
         </div>
       </a>
 
