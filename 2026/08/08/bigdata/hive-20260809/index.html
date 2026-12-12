@@ -442,7 +442,7 @@
 <li>数据存在 <strong>HDFS</strong> 上，元数据在 <strong>MetaStore</strong>（MySQL），计算跑在 <strong>Yarn</strong> 上（MapReduce&#x2F;Tez&#x2F;Spark on Yarn）</li>
 <li>Hive 本身不存数据：删表 ≠ 删文件，取决于是不是外部表</li>
 </ul>
-<h2 id="核心原理"><a href="#核心原理" class="headerlink" title="核心原理"></a>核心原理</h2><h3 id="SQL-到执行的完整链路"><a href="#SQL-到执行的完整链路" class="headerlink" title="SQL 到执行的完整链路"></a>SQL 到执行的完整链路</h3><figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">SQL → AST（解析）→ 逻辑计划（语义分析）→ 物理计划（阶段划分）→ MapReduce<span class="hljs-regexp">/Tez/</span>Spark 作业 → Yarn 执行<br></code></pre></td></tr></table></figure>
+<h2 id="核心原理"><a href="#核心原理" class="headerlink" title="核心原理"></a>核心原理</h2><h3 id="SQL-到执行的完整链路"><a href="#SQL-到执行的完整链路" class="headerlink" title="SQL 到执行的完整链路"></a>SQL 到执行的完整链路</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dart">SQL → AST（解析）→ 逻辑计划（语义分析）→ 物理计划（阶段划分）→ <span class="hljs-title class_">MapReduce</span>/<span class="hljs-title class_">Tez</span>/<span class="hljs-title class_">Spark</span> 作业 → <span class="hljs-title class_">Yarn</span> 执行<br></code></pre></td></tr></table></figure>
 
 <ul>
 <li>一个 SQL 可能拆成多个 Stage（比如先 join 再 group by 就是两个 stage），stage 之间串行或并行</li>
@@ -778,9 +778,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/08/bigdata/flink-20260809/" title="Flink 底层原理与知识要点">
+                      <a href="/2026/08/08/bigdata/hdfs-20260809/" title="HDFS 底层原理与知识要点">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Flink 底层原理与知识要点</span>
+                        <span class="hidden-mobile">HDFS 底层原理与知识要点</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -788,8 +788,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/08/bigdata/mapreduce-20260809/" title="MapReduce 底层原理与知识要点">
-                        <span class="hidden-mobile">MapReduce 底层原理与知识要点</span>
+                      <a href="/2026/08/08/bigdata/tez-20260809/" title="Tez 底层原理与知识要点">
+                        <span class="hidden-mobile">Tez 底层原理与知识要点</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

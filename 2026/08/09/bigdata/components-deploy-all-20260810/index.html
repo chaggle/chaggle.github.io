@@ -557,7 +557,7 @@
 <h2 id="Hive（数仓-SQL-引擎）"><a href="#Hive（数仓-SQL-引擎）" class="headerlink" title="Hive（数仓 SQL 引擎）"></a>Hive（数仓 SQL 引擎）</h2><blockquote>
 <p>Hive 本身不存储数据、不执行计算，它把 SQL 翻译成 MapReduce&#x2F;Tez&#x2F;Spark 作业丢给 YARN 跑，表结构（元数据）存在数据库里。安装 Hive 的核心就是两件事：<strong>把元数据从默认的 Derby 换成 MySQL</strong>（生产必须），以及处理它与 Hadoop 的版本兼容。本文以 Hive 3.1.3 + Hadoop 3.x 为例。</p>
 </blockquote>
-<h3 id="安装前必须理解的架构"><a href="#安装前必须理解的架构" class="headerlink" title="安装前必须理解的架构"></a>安装前必须理解的架构</h3><figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs nix">HiveServer2（提供 JDBC 服务）<br>   │<br>   ├── 元数据 → MySQL（Metastore）<br>   └── 计算引擎 → YARN（MapReduce <span class="hljs-symbol">/</span> Tez <span class="hljs-symbol">/</span> Spark）<br></code></pre></td></tr></table></figure>
+<h3 id="安装前必须理解的架构"><a href="#安装前必须理解的架构" class="headerlink" title="安装前必须理解的架构"></a>安装前必须理解的架构</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">HiveServer2</span>（提供 JDBC 服务）<br>   │<br>   ├── 元数据 → <span class="hljs-title class_">MySQL</span>（<span class="hljs-title class_">Metastore</span>）<br>   └── 计算引擎 → YARN（<span class="hljs-title class_">MapReduce</span> / <span class="hljs-title class_">Tez</span> / <span class="hljs-title class_">Spark</span>）<br></code></pre></td></tr></table></figure>
 
 <div class="note note-warning">
             <p>Hive 自带的内嵌 Derby 元数据库只适合本地演示：同一时间只允许一个会话连接，并发一多就锁表。<strong>生产环境必须外置 MySQL 作为 Metastore</strong>。</p> 
@@ -774,7 +774,7 @@
 <h2 id="Kafka（消息队列）"><a href="#Kafka（消息队列）" class="headerlink" title="Kafka（消息队列）"></a>Kafka（消息队列）</h2><blockquote>
 <p>Kafka 是分布式消息队列，也是实时数仓的事实标准：上游 Flink 消费它做计算，下游 sink 到 HDFS&#x2F;Doris。安装的核心配置在 <code>server.properties</code> 一个文件里：broker 身份、监听地址、数据目录、集群协调方式（Zookeeper 或 3.x 的 KRaft）。本文以 Kafka 3.x 为例，先讲最常用的 Zookeeper 协调模式，再补充 KRaft 模式。</p>
 </blockquote>
-<h3 id="架构与依赖"><a href="#架构与依赖" class="headerlink" title="架构与依赖"></a>架构与依赖</h3><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-attribute">Kafka</span> Broker（消息存储与分发）<br>   ├── 集群协调：Zookeeper（传统模式）/ KRaft（<span class="hljs-number">3</span>.x 新架构，去 ZK）<br>   ├── 客户端：producer / consumer<br>   └── 管理：kafka-topics.sh、kafka-console-<span class="hljs-regexp">*.sh</span><br></code></pre></td></tr></table></figure>
+<h3 id="架构与依赖"><a href="#架构与依赖" class="headerlink" title="架构与依赖"></a>架构与依赖</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Kafka</span> <span class="hljs-title class_">Broker</span>（消息存储与分发）<br>   ├── 集群协调：<span class="hljs-title class_">Zookeeper</span>（传统模式）/ <span class="hljs-title class_">KRaft</span>（<span class="hljs-number">3</span>.x 新架构，去 ZK）<br>   ├── 客户端：producer / consumer<br>   └── 管理：kafka-topics.sh、kafka-console-*.sh<br></code></pre></td></tr></table></figure>
 
 <div class="note note-info">
             <p>Kafka 3.x 引入 KRaft 模式后可以完全脱离 Zookeeper，但主流生产（尤其是与 Hadoop 生态共存）仍大量使用 Zookeeper 协调。KRaft 部署更轻，适合新建集群。</p> 
@@ -900,7 +900,7 @@
 <h2 id="Nacos（注册与配置中心）"><a href="#Nacos（注册与配置中心）" class="headerlink" title="Nacos（注册与配置中心）"></a>Nacos（注册与配置中心）</h2><blockquote>
 <p>Nacos 是阿里开源的服务注册中心与配置中心，微服务架构（Spring Cloud Alibaba、Dubbo）的核心依赖。安装分单机与集群两种模式：单机内置 Derby 数据库开箱即用，集群必须外接 MySQL 并至少 3 节点。部署的关键参数就两个：<strong>启动模式</strong>（standalone 还是集群）和<strong>数据库配置</strong>。本文以 Nacos 2.3.x 为例。</p>
 </blockquote>
-<h3 id="架构与端口"><a href="#架构与端口" class="headerlink" title="架构与端口"></a>架构与端口</h3><figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs arduino">Nacos <span class="hljs-built_in">Server</span>（注册中心 + 配置中心）<br>   ├── 单机：内嵌 Derby（开箱即用，仅测试）<br>   └── 集群：外接 MySQL（生产必须）+ <span class="hljs-number">3</span> 节点 + 一致性协议<br></code></pre></td></tr></table></figure>
+<h3 id="架构与端口"><a href="#架构与端口" class="headerlink" title="架构与端口"></a>架构与端口</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Nacos</span> <span class="hljs-title class_">Server</span>（注册中心 + 配置中心）<br>   ├── 单机：内嵌 <span class="hljs-title class_">Derby</span>（开箱即用，仅测试）<br>   └── 集群：外接 <span class="hljs-title class_">MySQL</span>（生产必须）+ <span class="hljs-number">3</span> 节点 + 一致性协议<br></code></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -958,7 +958,7 @@
 <h2 id="RocketMQ（消息队列）"><a href="#RocketMQ（消息队列）" class="headerlink" title="RocketMQ（消息队列）"></a>RocketMQ（消息队列）</h2><blockquote>
 <p>RocketMQ 是阿里开源的消息中间件，特点是高吞吐、低延迟、事务消息与顺序消息支持好，国内互联网与政企项目使用广泛。它分 NameServer（路由注册）与 Broker（消息存储）两个角色，部署模板化：装 JDK、解压、改内存参数、起两个进程。本文以 RocketMQ 5.x 为例，覆盖单机与集群两种形态。</p>
 </blockquote>
-<h3 id="架构角色"><a href="#架构角色" class="headerlink" title="架构角色"></a>架构角色</h3><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-attribute">Producer</span> / Consumer（业务）<br>        │<br>        ▼<br>NameServer（路由中心，轻量，可多台）<br>        ▲<br>        │ 心跳 + 路由<br>Broker（消息存储，一主一从或多主多从）<br></code></pre></td></tr></table></figure>
+<h3 id="架构角色"><a href="#架构角色" class="headerlink" title="架构角色"></a>架构角色</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Producer</span> / <span class="hljs-title class_">Consumer</span>（业务）<br>        │<br>        ▼<br><span class="hljs-title class_">NameServer</span>（路由中心，轻量，可多台）<br>        ▲<br>        │ 心跳 + 路由<br><span class="hljs-title class_">Broker</span>（消息存储，一主一从或多主多从）<br></code></pre></td></tr></table></figure>
 
 <table>
 <thead>
@@ -1129,9 +1129,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/10/summary/weekly-summaries-2022-20260811/" title="2022 年周总结合集">
+                      <a href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" title="DataSophon 部署大数据组件：参数说明与优化实践">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">2022 年周总结合集</span>
+                        <span class="hidden-mobile">DataSophon 部署大数据组件：参数说明与优化实践</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -1139,8 +1139,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/datasophon-deploy-params-20260810/" title="DataSophon 部署大数据组件：参数说明与优化实践">
-                        <span class="hidden-mobile">DataSophon 部署大数据组件：参数说明与优化实践</span>
+                      <a href="/2026/08/09/summary/opencode-backup-restore-20260810/" title="opencode 数据备份与恢复方案">
+                        <span class="hidden-mobile">opencode 数据备份与恢复方案</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

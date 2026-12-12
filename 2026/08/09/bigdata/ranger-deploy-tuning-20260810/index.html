@@ -416,7 +416,7 @@
                 <blockquote>
 <p>Ranger 是 Hadoop 生态的集中授权与审计系统：管理员在网页上配置”谁能访问哪些资源、什么权限”，各组件（HDFS&#x2F;Hive&#x2F;Kafka&#x2F;YARN）通过内置插件实时拦截执行。与 Kerberos（认证：你是谁）配合，Ranger 管授权（你能做什么），审计（你做了什么）。本文覆盖原理、部署、参数优化与常见问题。</p>
 </blockquote>
-<h2 id="底层原理"><a href="#底层原理" class="headerlink" title="底层原理"></a>底层原理</h2><h3 id="架构三件套"><a href="#架构三件套" class="headerlink" title="架构三件套"></a>架构三件套</h3><figure class="highlight sqf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs sqf">Ranger <span class="hljs-built_in">Admin</span>（策略管理 + 审计展示）<br>   ├── 存策略与审计到数据库（MySQL/Postgres）+ Solr（审计索引）<br>   └── 各组件节点上的 <span class="hljs-built_in">Agent</span>（Plugin）：<br>       HDFS NameNode、HiveServer2、Kafka Broker、YARN RM ...<br>       缓存策略（本地缓存 + 定时刷新 <span class="hljs-number">30</span>s）<br>       拦截访问 → 查缓存策略 → allow/deny → 写审计日志<br></code></pre></td></tr></table></figure>
+<h2 id="底层原理"><a href="#底层原理" class="headerlink" title="底层原理"></a>底层原理</h2><h3 id="架构三件套"><a href="#架构三件套" class="headerlink" title="架构三件套"></a>架构三件套</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Ranger</span> <span class="hljs-title class_">Admin</span>（策略管理 + 审计展示）<br>   ├── 存策略与审计到数据库（<span class="hljs-title class_">MySQL</span>/<span class="hljs-title class_">Postgres</span>）+ <span class="hljs-title class_">Solr</span>（审计索引）<br>   └── 各组件节点上的 <span class="hljs-title class_">Agent</span>（<span class="hljs-title class_">Plugin</span>）：<br>       HDFS <span class="hljs-title class_">NameNode</span>、<span class="hljs-title class_">HiveServer2</span>、<span class="hljs-title class_">Kafka</span> <span class="hljs-title class_">Broker</span>、YARN RM ...<br>       缓存策略（本地缓存 + 定时刷新 30s）<br>       拦截访问 → 查缓存策略 → allow/deny → 写审计日志<br></code></pre></td></tr></table></figure>
 
 <ul>
 <li><strong>策略模型</strong>：用户&#x2F;用户组&#x2F;角色 × 资源（HDFS 路径、Hive 库表、Kafka topic）× 权限（读&#x2F;写&#x2F;执行&#x2F;Select&#x2F;Insert…）</li>
@@ -617,9 +617,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/hive-tuning-20260810/" title="Hive 生产调优实践">
+                      <a href="/2026/08/09/bigdata/kerberos-deploy-tuning-20260810/" title="Kerberos 部署与调优指南">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Hive 生产调优实践</span>
+                        <span class="hidden-mobile">Kerberos 部署与调优指南</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -627,8 +627,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/09/bigdata/kerberos-deploy-tuning-20260810/" title="Kerberos 部署与调优指南">
-                        <span class="hidden-mobile">Kerberos 部署与调优指南</span>
+                      <a href="/2026/08/09/bigdata/tez-deploy-tuning-20260810/" title="Tez 部署与调优指南">
+                        <span class="hidden-mobile">Tez 部署与调优指南</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

@@ -468,7 +468,7 @@
           </div>
 
 <h3 id="核心链路视角"><a href="#核心链路视角" class="headerlink" title="核心链路视角"></a>核心链路视角</h3><p>一个企业级底座，运行的核心链路通常是：</p>
-<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs awk">数据接入（Flume<span class="hljs-regexp">/Kafka/</span>DataX）→ 数据湖仓（HDFS<span class="hljs-regexp">/对象存储 + Hive/</span>Iceberg）<br>→ 离线计算（Spark/MapReduce） + 实时计算（Flink）<br>→ 服务化（Kyuubi<span class="hljs-regexp">/Trino/</span>Doris）→ 下游应用与 BI<br></code></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs dart">数据接入（<span class="hljs-title class_">Flume</span>/<span class="hljs-title class_">Kafka</span>/<span class="hljs-title class_">DataX</span>）→ 数据湖仓（HDFS/对象存储 + <span class="hljs-title class_">Hive</span>/<span class="hljs-title class_">Iceberg</span>）<br>→ 离线计算（<span class="hljs-title class_">Spark</span>/<span class="hljs-title class_">MapReduce</span>） + 实时计算（<span class="hljs-title class_">Flink</span>）<br>→ 服务化（<span class="hljs-title class_">Kyuubi</span>/<span class="hljs-title class_">Trino</span>/<span class="hljs-title class_">Doris</span>）→ 下游应用与 BI<br></code></pre></td></tr></table></figure>
 
 <p>安全体系（Kerberos + Ranger）贯穿全链路，可观测（Prometheus + Grafana）旁挂全链路，DataSophon 负责链路上每个组件的生命周期。</p>
 <h2 id="二、传统底座的能力地图与短板"><a href="#二、传统底座的能力地图与短板" class="headerlink" title="二、传统底座的能力地图与短板"></a>二、传统底座的能力地图与短板</h2><p>以本地 2.0.0 这套体系（HDFS+YARN+Hive+Spark3+Flink+Kafka+Kerberos+Ranger+监控）为例：</p>
@@ -777,9 +777,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/08/10/bigdata/gravitino-deploy-tuning-20260811/" title="Gravitino 原理、部署与调优指南">
+                      <a href="/2026/08/10/summary/weekly-summaries-2022-20260811/" title="2022 年周总结合集">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Gravitino 原理、部署与调优指南</span>
+                        <span class="hidden-mobile">2022 年周总结合集</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -787,8 +787,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/08/10/bigdata/iceberg-deploy-tuning-20260811/" title="Iceberg 原理、部署与调优指南">
-                        <span class="hidden-mobile">Iceberg 原理、部署与调优指南</span>
+                      <a href="/2026/08/10/bigdata/doris-deploy-tuning-20260811/" title="Doris 原理、部署与调优指南">
+                        <span class="hidden-mobile">Doris 原理、部署与调优指南</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
